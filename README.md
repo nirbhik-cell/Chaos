@@ -58,7 +58,7 @@ One-dimensional maps are therefore the simplest laboratory for chaos, and we sta
 
 The main tools are:
 
-- the *fixed point* $x^*$ of a map, defined by $F(x^*)=x^*$, and its stability;
+- the *fixed point* $x^\ast$ of a map, defined by $F(x^\ast)=x^\ast$, and its stability;
 - the *Lyapunov exponent*, which measures how fast two nearby orbits separate;
 - the *bifurcation diagram*, which shows the long-time behaviour as a parameter is varied.
 
@@ -182,22 +182,22 @@ A thing I noticed: this works the other way round too. Start the tent map at exa
 
 ### 2.4 Stability of fixed points and periodic orbits
 
-When does a fixed point attract nearby orbits? It is decided by $\left|F'(x^*)\right|$.
+When does a fixed point attract nearby orbits? It is decided by $\left|F'(x^\ast)\right|$.
 
-Let $x^*$ be a fixed point, $F(x^*)=x^*$, and let $x_n=x^*+\delta_n$ with $\delta_n$ small.
+Let $x^\ast$ be a fixed point, $F(x^\ast)=x^\ast$, and let $x_n=x^\ast+\delta_n$ with $\delta_n$ small.
 
-1. Substitute into Eq. (1): $x^*+\delta_{n+1}=F(x^*+\delta_n)$.
-2. Taylor-expand the right-hand side about $x^*$: $F(x^*+\delta_n)=F(x^*)+F'(x^*)\delta_n+\tfrac12F''(x^*)\delta_n^2+\cdots$.
-3. Use $F(x^*)=x^*$ to cancel $x^*$ on both sides: $\delta_{n+1}=F'(x^*)\delta_n+\tfrac12F''(x^*)\delta_n^2+\cdots$.
+1. Substitute into Eq. (1): $x^\ast+\delta_{n+1}=F(x^\ast+\delta_n)$.
+2. Taylor-expand the right-hand side about $x^\ast$: $F(x^\ast+\delta_n)=F(x^\ast)+F'(x^\ast)\delta_n+\tfrac12F''(x^\ast)\delta_n^2+\cdots$.
+3. Use $F(x^\ast)=x^\ast$ to cancel $x^\ast$ on both sides: $\delta_{n+1}=F'(x^\ast)\delta_n+\tfrac12F''(x^\ast)\delta_n^2+\cdots$.
 4. Drop the terms of order $\delta_n^2$ and higher (small compared with $\delta_n$):
-$$\delta_{n+1}=F'(x^*)\,\delta_n. \tag{8}$$
-5. Apply Eq. (8) $n$ times: $\delta_n=\left[F'(x^*)\right]^n\delta_0$.
+$$\delta_{n+1}=F'(x^\ast)\,\delta_n. \tag{8}$$
+5. Apply Eq. (8) $n$ times: $\delta_n=\left[F'(x^\ast)\right]^n\delta_0$.
 
 There are three cases.
 
-- $\left|F'(x^*)\right|<1$: $\delta_n\to0$, the fixed point is *stable*.
-- $\left|F'(x^*)\right|>1$: $\left|\delta_n\right|$ grows, the fixed point is *unstable*.
-- $\left|F'(x^*)\right|=1$: Eq. (8) does not decide, and the $\delta_n^2$ terms matter. This is the marginal case, where bifurcations occur.
+- $\left|F'(x^\ast)\right|<1$: $\delta_n\to0$, the fixed point is *stable*.
+- $\left|F'(x^\ast)\right|>1$: $\left|\delta_n\right|$ grows, the fixed point is *unstable*.
+- $\left|F'(x^\ast)\right|=1$: Eq. (8) does not decide, and the $\delta_n^2$ terms matter. This is the marginal case, where bifurcations occur.
 
 **Periodic orbits.** A period-$p$ orbit $\{x_0,\dots,x_{p-1}\}$ consists of fixed points of $F^p$. By the chain rule, applying $F$ at each point of the orbit,
 $$\left(F^p\right)'(x_0)=\prod_{i=0}^{p-1}F'(x_i)\equiv\lambda_p. \tag{9}$$
@@ -229,15 +229,15 @@ Where the fixed points are, and for which $r$ they are stable.
 
 1. Fixed points satisfy $x=rx(1-x)$.
 2. Bring everything to one side and factor: $x\left[1-r(1-x)\right]=0$.
-3. The first factor gives $x^*=0$. The second gives $1-r+rx=0$, so $x^*=1-\dfrac1r$ (for $r\neq0$).
+3. The first factor gives $x^\ast=0$. The second gives $1-r+rx=0$, so $x^\ast=1-\dfrac1r$ (for $r\neq0$).
 4. The derivative is $F_r'(x)=r-2rx$.
-5. At $x^*=0$: $F_r'(0)=r$.
-6. At $x^*=1-\tfrac1r$: $F_r'\left(1-\tfrac1r\right)=r-2r\left(1-\tfrac1r\right)=r-2r+2=2-r$.
+5. At $x^\ast=0$: $F_r'(0)=r$.
+6. At $x^\ast=1-\tfrac1r$: $F_r'\left(1-\tfrac1r\right)=r-2r\left(1-\tfrac1r\right)=r-2r+2=2-r$.
 
 By the stability criterion of Section 2.4:
 
-- $x^*=0$ is stable for $\left|r\right|<1$, that is $0\le r<1$, and unstable for $r>1$.
-- $x^*=1-\tfrac1r$ is stable for $\left|2-r\right|<1$, that is $1<r<3$.
+- $x^\ast=0$ is stable for $\left|r\right|<1$, that is $0\le r<1$, and unstable for $r>1$.
+- $x^\ast=1-\tfrac1r$ is stable for $\left|2-r\right|<1$, that is $1<r<3$.
 
 The two fixed points coincide at $r=1$, where $1-\tfrac1r=0$. For $r<1$ the nonzero fixed point lies at a negative $x$ (outside the interval) and is unstable. For $r>1$ the origin is unstable and the nonzero fixed point is stable. They exchange stability as they pass through each other: this is a *transcritical bifurcation*.
 
@@ -245,18 +245,18 @@ To see that it has the normal form of Section 5.2, put $r=1+\varepsilon$ with $\
 $$x_{n+1}-x_n=(1+\varepsilon)x_n(1-x_n)-x_n=\varepsilon x_n-(1+\varepsilon)x_n^2\approx\varepsilon x_n-x_n^2,$$
 where the last step drops $\varepsilon x_n^2$ (a smaller term than $x_n^2$). This is the discrete-time version of $\dot x=\varepsilon x-x^2$.
 
-At $r=3$ the multiplier of the nonzero fixed point is $F_r'(x^*)=2-3=-1$, the marginal case of Section 2.4. A new kind of bifurcation occurs there.
+At $r=3$ the multiplier of the nonzero fixed point is $F_r'(x^\ast)=2-3=-1$, the marginal case of Section 2.4. A new kind of bifurcation occurs there.
 
 A couple of things I observed about how fast the fixed point is reached:
 
-- At $r=2$ the multiplier is $F_2'(x^*)=0$ (superstable), and the convergence is not just fast, it squares the error each step. Put $x_n=\tfrac12+e_n$ and use $x^*=\tfrac12$:
+- At $r=2$ the multiplier is $F_2'(x^\ast)=0$ (superstable), and the convergence is not just fast, it squares the error each step. Put $x_n=\tfrac12+e_n$ and use $x^\ast=\tfrac12$:
 $$F_2\left(\tfrac12+e_n\right)=2\left(\tfrac12+e_n\right)\left(\tfrac12-e_n\right)=2\left(\tfrac14-e_n^2\right)=\tfrac12-2e_n^2,$$
 so $e_{n+1}=-2e_n^2$. Starting from $x_0=0.3$ the errors are $0.08,\ 1.3\times10^{-2},\ 3.3\times10^{-4},\ 2.1\times10^{-7},\ 9.2\times10^{-14}$, which follow this rule (computed with `logistic`). The number of correct digits roughly doubles every step.
-- Away from $r=2$ the error only shrinks by $\left|2-r\right|$ per step, and this gets slow near $r=3$. The number of iterations needed to get within $10^{-6}$ of $x^*$ from $x_0=0.3$ is $17$ at $r=2.5$, $102$ at $r=2.9$, $1006$ at $r=2.99$ and $9213$ at $r=2.999$. Each extra $9$ costs about ten times more iterations. This is the discrete version of the slow approach we will see for flows near a pitchfork (critical slowing down, Section 5.3). It also means a time series just below $r=3$ can look unsettled for a long time without being chaotic.
+- Away from $r=2$ the error only shrinks by $\left|2-r\right|$ per step, and this gets slow near $r=3$. The number of iterations needed to get within $10^{-6}$ of $x^\ast$ from $x_0=0.3$ is $17$ at $r=2.5$, $102$ at $r=2.9$, $1006$ at $r=2.99$ and $9213$ at $r=2.999$. Each extra $9$ costs about ten times more iterations. This is the discrete version of the slow approach we will see for flows near a pitchfork (critical slowing down, Section 5.3). It also means a time series just below $r=3$ can look unsettled for a long time without being chaotic.
 
 ### 3.3 Period doubling and the period-2 orbit
 
-What replaces the fixed point when $F_r'(x^*)$ passes through $-1$: a stable orbit of period $2$. Derived in full below.
+What replaces the fixed point when $F_r'(x^\ast)$ passes through $-1$: a stable orbit of period $2$. Derived in full below.
 
 **The second iterate.** A period-2 point satisfies $F^2(x)=x$ and $F(x)\ne x$.
 
@@ -265,7 +265,7 @@ What replaces the fixed point when $F_r'(x^*)$ passes through $-1$: a stable orb
 $$F^2(x)=-r^3x^4+2r^3x^3-\left(r^3+r^2\right)x^2+r^2x.$$
 3. Subtract $x$:
 $$F^2(x)-x=-r^3x^4+2r^3x^3-\left(r^3+r^2\right)x^2+\left(r^2-1\right)x.$$
-4. This is a quartic with the factor $x$ (there is no constant term). The fixed points $x^*=0$ and $x^*=1-\tfrac1r$ are also roots of $F^2(x)=x$ (a fixed point is a period-2 point trivially). The second one corresponds to the factor $rx-(r-1)$, which equals $r\left(x-1+\tfrac1r\right)$.
+4. This is a quartic with the factor $x$ (there is no constant term). The fixed points $x^\ast=0$ and $x^\ast=1-\tfrac1r$ are also roots of $F^2(x)=x$ (a fixed point is a period-2 point trivially). The second one corresponds to the factor $rx-(r-1)$, which equals $r\left(x-1+\tfrac1r\right)$.
 5. Divide the quartic by $x$:
 $$C(x)=-r^3x^3+2r^3x^2-\left(r^3+r^2\right)x+\left(r^2-1\right).$$
 6. Divide $C(x)$ by $D(x)=rx-(r-1)$ by long division.
@@ -305,7 +305,7 @@ We checked Eq. (13), Eq. (14) and the end points of Eq. (15) with sympy and nume
 
 ![n-th iterates at r = 3](figures/maps/logistic_iterates_r3.png)
 
-*Figure 10. The iterates $F^n(x)$ for $n=1,2,4,8$ at $r=3$, with the line $y=x$ (dotted). The curve $F^2$ touches the diagonal at $x=\tfrac23$ with slope $F'(x^*)^2=1$, the marginal fixed point of Section 3.2. The value of $n$ in the original figure `Figure_3.png` was typed at a prompt and is not recorded. Script: `experiments/03_logistic_map.py`.*
+*Figure 10. The iterates $F^n(x)$ for $n=1,2,4,8$ at $r=3$, with the line $y=x$ (dotted). The curve $F^2$ touches the diagonal at $x=\tfrac23$ with slope $F'(x^\ast)^2=1$, the marginal fixed point of Section 3.2. The value of $n$ in the original figure `Figure_3.png` was typed at a prompt and is not recorded. Script: `experiments/03_logistic_map.py`.*
 
 **Cobweb diagrams.** A cobweb draws the orbit on the graph of the map: from $(x_n,0)$ go vertically to the curve at $(x_n,x_{n+1})$, then horizontally to the diagonal at $(x_{n+1},x_{n+1})$, and repeat.
 
@@ -475,24 +475,24 @@ What a flow on a line can do. It can only move monotonically towards a fixed poi
 
 ### 4.1 Fixed points and linear stability
 
-Consider $\dot x=f(x)$ with $x(t)$ a real number. The right-hand side $f(x)$ is a vector field on the line: at each point it gives the velocity. A *fixed point* $x^*$ has $f(x^*)=0$.
+Consider $\dot x=f(x)$ with $x(t)$ a real number. The right-hand side $f(x)$ is a vector field on the line: at each point it gives the velocity. A *fixed point* $x^\ast$ has $f(x^\ast)=0$.
 
-Let $\eta(t)=x(t)-x^*$ be a small deviation.
+Let $\eta(t)=x(t)-x^\ast$ be a small deviation.
 
-1. $\dot\eta=\dot x$, since $x^*$ is constant.
-2. $\dot x=f(x^*+\eta)$.
-3. Expand about $x^*$: $f(x^*+\eta)=f(x^*)+f'(x^*)\,\eta+\mathcal O(\eta^2)$.
-4. Use $f(x^*)=0$ and drop the $\mathcal O(\eta^2)$ term:
-$$\dot\eta=f'(x^*)\,\eta. \tag{19}$$
-5. Eq. (20) is linear with solution $\eta(t)=\eta_0\,e^{f'(x^*)\,t}$.
+1. $\dot\eta=\dot x$, since $x^\ast$ is constant.
+2. $\dot x=f(x^\ast+\eta)$.
+3. Expand about $x^\ast$: $f(x^\ast+\eta)=f(x^\ast)+f'(x^\ast)\,\eta+\mathcal O(\eta^2)$.
+4. Use $f(x^\ast)=0$ and drop the $\mathcal O(\eta^2)$ term:
+$$\dot\eta=f'(x^\ast)\,\eta. \tag{19}$$
+5. Eq. (20) is linear with solution $\eta(t)=\eta_0\,e^{f'(x^\ast)\,t}$.
 
-If $f'(x^*)<0$ the deviation decays and $x^*$ is *stable*; if $f'(x^*)>0$ it grows and $x^*$ is *unstable*. If $f'(x^*)=0$ the linear term vanishes and the $\mathcal O(\eta^2)$ terms decide: this is where bifurcations occur (Section 5). The time $1/\left|f'(x^*)\right|$ is the time scale of the relaxation.
+If $f'(x^\ast)<0$ the deviation decays and $x^\ast$ is *stable*; if $f'(x^\ast)>0$ it grows and $x^\ast$ is *unstable*. If $f'(x^\ast)=0$ the linear term vanishes and the $\mathcal O(\eta^2)$ terms decide: this is where bifurcations occur (Section 5). The time $1/\left|f'(x^\ast)\right|$ is the time scale of the relaxation.
 
 ### 4.2 Logistic growth
 
 The growth equation
 $$\dot N=rN\left(1-\frac NK\right) \tag{20}$$
-has growth rate $r$ and carrying capacity $K$. Its fixed points are $N^*=0$ and $N^*=K$, with $f'(N)=r-\dfrac{2rN}{K}$, so $f'(0)=r$ and $f'(K)=-r$. For $r>0$ the point $N^*=K$ is stable and $N^*=0$ is unstable; for $r<0$ the roles are exchanged.
+has growth rate $r$ and carrying capacity $K$. Its fixed points are $N^\ast=0$ and $N^\ast=K$, with $f'(N)=r-\dfrac{2rN}{K}$, so $f'(0)=r$ and $f'(K)=-r$. For $r>0$ the point $N^\ast=K$ is stable and $N^\ast=0$ is unstable; for $r<0$ the roles are exchanged.
 
 ![Growth rate](figures/flows/logistic_growth_rate.png)
 
@@ -514,7 +514,7 @@ $$N(t)=\frac{K}{1+\left(\dfrac{K}{N_0}-1\right)e^{-rt}}. \tag{21}$$
 
 **Finite-time blow-up.** For $r<0$ write $r=-\left|r\right|$, so $e^{-rt}=e^{\left|r\right|t}$. If $N_0>K$ then $\dfrac K{N_0}-1=-\dfrac{N_0-K}{N_0}<0$, and the denominator of Eq. (22) vanishes when
 $$e^{\left|r\right|t_*}=\frac{N_0}{N_0-K}\quad\Longrightarrow\quad t_*=\frac1{\left|r\right|}\ln\frac{N_0}{N_0-K}. \tag{22}$$
-At $t_*$ the solution diverges. This is the opposite of the intuition from the exponential decay near a stable point: here the point $N^*=K$ is unstable, and the further orbits are pushed away with growing speed. For $K=5$, $r=-1$, $N_0=7.5$ and $N_0=10$ we get $t_*=\ln3=1.10$ and $t_*=\ln2=0.69$. We checked Eq. (23) with sympy (`tests/test_flows_numerics.py`).
+At $t_*$ the solution diverges. This is the opposite of the intuition from the exponential decay near a stable point: here the point $N^\ast=K$ is unstable, and the further orbits are pushed away with growing speed. For $K=5$, $r=-1$, $N_0=7.5$ and $N_0=10$ we get $t_*=\ln3=1.10$ and $t_*=\ln2=0.69$. We checked Eq. (23) with sympy (`tests/test_flows_numerics.py`).
 
 ![Trajectories of the logistic equation](figures/flows/logistic_trajectories.png)
 
@@ -532,7 +532,7 @@ A particle of mass $m$ in a force field $F=-dV/dx$ with friction coefficient $b$
 $$\dot x=-\frac1b\,V'(x). \tag{23}$$
 Setting $b=1$ gives a flow in which $x$ always moves downhill in $V$, since $\dot V=V'(x)\dot x=-V'(x)^2\le0$.
 
-The flow $\dot x=x-x^3$ comes from $V(x)=-\tfrac12x^2+\tfrac14x^4$, the double well. Its fixed points solve $x\left(1-x^2\right)=0$, so $x^*=0,\pm1$. With $f'(x)=1-3x^2$ we get $f'(0)=1>0$ (unstable, the maximum of $V$) and $f'(\pm1)=-2<0$ (stable, the two minima with $V(\pm1)=-\tfrac12+\tfrac14=-\tfrac14$). The system is *bistable*: the sign of the initial $x$ decides which well is reached.
+The flow $\dot x=x-x^3$ comes from $V(x)=-\tfrac12x^2+\tfrac14x^4$, the double well. Its fixed points solve $x\left(1-x^2\right)=0$, so $x^\ast=0,\pm1$. With $f'(x)=1-3x^2$ we get $f'(0)=1>0$ (unstable, the maximum of $V$) and $f'(\pm1)=-2<0$ (stable, the two minima with $V(\pm1)=-\tfrac12+\tfrac14=-\tfrac14$). The system is *bistable*: the sign of the initial $x$ decides which well is reached.
 
 ![Double-well potential](figures/flows/double_well.png)
 
@@ -552,17 +552,17 @@ We state the orders of the midpoint and RK4 methods as the standard results (see
 
 *Figure 33. Global error at $t=2$ against step size on log-log axes. The fitted slopes are $0.99$ (Euler), $1.97$ (midpoint) and $3.97$ (RK4), as expected for orders $1$, $2$, $4$. The test requires the RK4 slope to lie between $3.8$ and $4.2$. Script: `experiments/10_numerical_methods.py`.*
 
-For the chaotic systems of Section 6 we use SciPy's `solve_ivp` with the `DOP853` method and tolerances $r_{\rm tol}=10^{-10}$, $a_{\rm tol}=10^{-12}$ instead of the default ones ($10^{-3}$, $10^{-6}$), which are too loose when small errors grow exponentially. So $f'(x^*)$ controls linear stability, and the integrators work. Next, what happens when $f'(x^*)=0$.
+For the chaotic systems of Section 6 we use SciPy's `solve_ivp` with the `DOP853` method and tolerances $r_{\rm tol}=10^{-10}$, $a_{\rm tol}=10^{-12}$ instead of the default ones ($10^{-3}$, $10^{-6}$), which are too loose when small errors grow exponentially. So $f'(x^\ast)$ controls linear stability, and the integrators work. Next, what happens when $f'(x^\ast)=0$.
 
 ### 4.6 The RC circuit
 
 A capacitor $C$ charged through a resistor $R$ from a constant voltage $V_0$ obeys $R\dot Q+Q/C=V_0$, that is
 $$\dot Q=\frac{1}{R}\left(V_0-\frac QC\right). \tag{24}$$
-This is a one-dimensional flow with a single fixed point $Q^*=CV_0$. The derivative of the right-hand side is $f'(Q)=-\dfrac1{RC}<0$ everywhere, so $Q^*$ is stable, and by Eq. (20) the deviation $\eta=Q-Q^*$ obeys $\dot\eta=-\eta/(RC)$. Hence $Q(t)=CV_0+\left(Q_0-CV_0\right)e^{-t/RC}$ and the relaxation time is $RC$. (Unlike the logistic equation, Eq. (27) is linear, so Eq. (20) is exact and not only a local approximation.) For $R=2$, $C=0.5$, $V_0=3$ and three starting charges the numerical solution agrees with this formula to better than $10^{-8}$ (asserted in the script).
+This is a one-dimensional flow with a single fixed point $Q^\ast=CV_0$. The derivative of the right-hand side is $f'(Q)=-\dfrac1{RC}<0$ everywhere, so $Q^\ast$ is stable, and by Eq. (20) the deviation $\eta=Q-Q^\ast$ obeys $\dot\eta=-\eta/(RC)$. Hence $Q(t)=CV_0+\left(Q_0-CV_0\right)e^{-t/RC}$ and the relaxation time is $RC$. (Unlike the logistic equation, Eq. (27) is linear, so Eq. (20) is exact and not only a local approximation.) For $R=2$, $C=0.5$, $V_0=3$ and three starting charges the numerical solution agrees with this formula to better than $10^{-8}$ (asserted in the script).
 
 ![RC circuit](figures/flows/rc_circuit.png)
 
-*Figure 34. Charge on a capacitor against time for $Q_0=0,\,1.5,\,4.5$, $R=2$, $C=0.5$, $V_0=3$. All curves approach $Q^*=CV_0=1.5$ (dotted) with time constant $RC=1$. Script: `experiments/32_rc_and_laser.py`.*
+*Figure 34. Charge on a capacitor against time for $Q_0=0,\,1.5,\,4.5$, $R=2$, $C=0.5$, $V_0=3$. All curves approach $Q^\ast=CV_0=1.5$ (dotted) with time constant $RC=1$. Script: `experiments/32_rc_and_laser.py`.*
 
 ## 5. Bifurcations of flows
 
@@ -570,7 +570,7 @@ How the fixed points of $\dot x=f(x,r)$ appear, disappear and exchange stability
 
 ### 5.1 Saddle-node
 
-The normal form is $\dot x=r+x^2$. For $r<0$ the fixed points are $x^*=\pm\sqrt{-r}$. With $f'(x)=2x$, $x^*=-\sqrt{-r}$ is stable and $x^*=+\sqrt{-r}$ is unstable. At $r=0$ they collide at $x=0$ and for $r>0$ there are none.
+The normal form is $\dot x=r+x^2$. For $r<0$ the fixed points are $x^\ast=\pm\sqrt{-r}$. With $f'(x)=2x$, $x^\ast=-\sqrt{-r}$ is stable and $x^\ast=+\sqrt{-r}$ is unstable. At $r=0$ they collide at $x=0$ and for $r>0$ there are none.
 
 ![Saddle-node bifurcation](figures/flows/saddle_node.png)
 
@@ -588,7 +588,7 @@ This is the normal form with the opposite sign convention ($\dot u=r'-u^2$ has f
 
 ### 5.2 Transcritical
 
-The normal form is $\dot x=rx-x^2$. Its fixed points are $x^*=0$ and $x^*=r$, and $f'(x)=r-2x$ gives $f'(0)=r$ and $f'(r)=-r$. The fixed points pass through each other at $r=0$ and exchange stability, as the logistic map did at $r=1$ in Section 3.2.
+The normal form is $\dot x=rx-x^2$. Its fixed points are $x^\ast=0$ and $x^\ast=r$, and $f'(x)=r-2x$ gives $f'(0)=r$ and $f'(r)=-r$. The fixed points pass through each other at $r=0$ and exchange stability, as the logistic map did at $r=1$ in Section 3.2.
 
 ![Transcritical bifurcation](figures/flows/transcritical.png)
 
@@ -596,15 +596,15 @@ The normal form is $\dot x=rx-x^2$. Its fixed points are $x^*=0$ and $x^*=r$, an
 
 The laser threshold is the standard physical example of a transcritical bifurcation. We use the textbook photon-number model; we do not know whether it is the form used in lecture 18 of the course. Let $N$ be the number of photons and $n=N_0-\alpha N$ the number of excited atoms, where $N_0$ is the pump (the number of excited atoms with no lasing) and each emitted photon removes one excited atom. Stimulated emission with gain $G$ and loss $k$ give $\dot N=GnN-kN$, so
 $$\dot N=\left(GN_0-k\right)N-\alpha GN^2. \tag{25}$$
-With $r=GN_0-k$ and $a=\alpha G$, Eq. (28) is $\dot N=rN-aN^2$; the rescaling $u=aN$ gives $\dot u=ru-u^2$, the transcritical normal form. The fixed points are $N^*=0$ and $N^*=r/a=\dfrac{GN_0-k}{\alpha G}$, and they exchange stability at $r=0$, that is at the threshold pump $N_0^c=k/G$. Below threshold the laser is off ($N^*=0$ is stable); above it a steady photon number $N^*>0$ is stable. At threshold the decay of $N$ is algebraic, as for the pitchfork at $r=0$ (critical slowing down).
+With $r=GN_0-k$ and $a=\alpha G$, Eq. (28) is $\dot N=rN-aN^2$; the rescaling $u=aN$ gives $\dot u=ru-u^2$, the transcritical normal form. The fixed points are $N^\ast=0$ and $N^\ast=r/a=\dfrac{GN_0-k}{\alpha G}$, and they exchange stability at $r=0$, that is at the threshold pump $N_0^c=k/G$. Below threshold the laser is off ($N^\ast=0$ is stable); above it a steady photon number $N^\ast>0$ is stable. At threshold the decay of $N$ is algebraic, as for the pitchfork at $r=0$ (critical slowing down).
 
 ![Laser threshold](figures/flows/laser_threshold.png)
 
-*Figure 37. Left: $N(t)$ for Eq. (28) with $G=2$, $k=1$, $\alpha=0.5$ (threshold $N_0^c=0.5$) and pump $N_0=0.3,\,0.5,\,0.8,\,1.5$, $N(0)=0.2$. Right: the fixed points $N^*$ against the pump (solid stable, dashed unstable). The test checks that $N$ settles at $0$ for $N_0=0.3$ and at $\left(GN_0-k\right)/(\alpha G)=2$ for $N_0=1.5$ to $10^{-6}$. Script: `experiments/32_rc_and_laser.py`.*
+*Figure 37. Left: $N(t)$ for Eq. (28) with $G=2$, $k=1$, $\alpha=0.5$ (threshold $N_0^c=0.5$) and pump $N_0=0.3,\,0.5,\,0.8,\,1.5$, $N(0)=0.2$. Right: the fixed points $N^\ast$ against the pump (solid stable, dashed unstable). The test checks that $N$ settles at $0$ for $N_0=0.3$ and at $\left(GN_0-k\right)/(\alpha G)=2$ for $N_0=1.5$ to $10^{-6}$. Script: `experiments/32_rc_and_laser.py`.*
 
 ### 5.3 Supercritical pitchfork
 
-The normal form is $\dot x=rx-x^3$, which has the symmetry $x\to-x$. The fixed points are $x^*=0$ and, for $r>0$, $x^*=\pm\sqrt r$. With $f'(x)=r-3x^2$: $f'(0)=r$, and $f'(\pm\sqrt r)=r-3r=-2r$. So the origin is stable for $r<0$; for $r>0$ it is unstable and two new stable branches appear.
+The normal form is $\dot x=rx-x^3$, which has the symmetry $x\to-x$. The fixed points are $x^\ast=0$ and, for $r>0$, $x^\ast=\pm\sqrt r$. With $f'(x)=r-3x^2$: $f'(0)=r$, and $f'(\pm\sqrt r)=r-3r=-2r$. So the origin is stable for $r<0$; for $r>0$ it is unstable and two new stable branches appear.
 
 ![Supercritical pitchfork](figures/flows/pitchfork_super.png)
 
@@ -621,7 +621,7 @@ and the rescaling $x=\sqrt{3/\beta}\,u$ turns it into $\dot u=(\beta-1)u-u^3+\ma
 In $\dot x=rx+x^3$ the cubic term pushes away from the origin, so the branches $\pm\sqrt{-r}$ ($r<0$) are unstable and nothing stable is left for $r>0$. Adding a stabilising $-x^5$ gives
 $$\dot x=rx+x^3-x^5. \tag{26}$$
 
-1. Fixed points: $x\left(r+x^2-x^4\right)=0$, so $x^*=0$ or $x^4-x^2-r=0$.
+1. Fixed points: $x\left(r+x^2-x^4\right)=0$, so $x^\ast=0$ or $x^4-x^2-r=0$.
 2. Treat the second equation as a quadratic in $x^2$: $x^2=\dfrac{1\pm\sqrt{1+4r}}{2}$. These are real only for $r\ge-\tfrac14$.
 3. For the stability of the non-zero branches, $f'(x)=r+3x^2-5x^4$. On a fixed point $r=x^4-x^2$, so $f'=x^4-x^2+3x^2-5x^4=2x^2-4x^4=2x^2\left(1-2x^2\right)$.
 4. The branch with the plus sign has $x^2>\tfrac12$, so $f'<0$ and it is stable. The branch with the minus sign has $x^2<\tfrac12$, so $f'>0$ and it is unstable. The two meet at $x^2=\tfrac12$.
@@ -658,8 +658,8 @@ $$C_\pm=\left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho-1\right).
 $$J=\begin{pmatrix}-\sigma&\sigma&0\\\rho-z&-1&-x\\y&x&-\beta\end{pmatrix}.$$
 At the origin, $J$ has the eigenvalue $-\beta$ and the two roots of $\lambda^2+(\sigma+1)\lambda+\sigma(1-\rho)=0$; for $\rho>1$ one of them is positive, so the origin is unstable.
 
-At $C_\pm$ we have $\rho-z^*=1$ and $y^*=x^*$ with $x^{*2}=\beta(\rho-1)$, so
-$$\lambda I-J=\begin{pmatrix}\lambda+\sigma&-\sigma&0\\-1&\lambda+1&x^*\\-x^*&-x^*&\lambda+\beta\end{pmatrix}.$$
+At $C_\pm$ we have $\rho-z^\ast=1$ and $y^\ast=x^\ast$ with $x^{*2}=\beta(\rho-1)$, so
+$$\lambda I-J=\begin{pmatrix}\lambda+\sigma&-\sigma&0\\-1&\lambda+1&x^\ast\\-x^\ast&-x^\ast&\lambda+\beta\end{pmatrix}.$$
 
 6. Expand the determinant along the first row: $(\lambda+\sigma)\left[(\lambda+1)(\lambda+\beta)+x^{*2}\right]-\sigma\left[(\lambda+\beta)-x^{*2}\right]$. (The second term is $-a_{12}M_{12}$ with $a_{12}=-\sigma$ and $M_{12}=-(\lambda+\beta)+x^{*2}$.)
 7. Multiply out: $\lambda^3+(\sigma+\beta+1)\lambda^2+\left[\beta+\sigma(\beta+1)+x^{*2}-\sigma\right]\lambda+2\sigma x^{*2}$.
@@ -707,7 +707,7 @@ For $\sigma=10$, $\beta=\tfrac83$ this gives $\rho_H=24.7368\ldots$. For $\rho<\
 
 ![Lorenz bifurcation diagram in rho](figures/flows/lorenz_rho_bifurcation.png)
 
-*Figure 44. Local maxima of $z(t)$ against $\rho$ for the Lorenz system, $\sigma=10$, $\beta=\tfrac83$. Orange: the fixed-point height $z^*=\rho-1$ of $C_\pm$, solid where $C_\pm$ are stable ($\rho<\rho_H=24.74$, Eq. (33)) and dashed where they are unstable. Script: `experiments/31_lorenz_rho.py`.*
+*Figure 44. Local maxima of $z(t)$ against $\rho$ for the Lorenz system, $\sigma=10$, $\beta=\tfrac83$. Orange: the fixed-point height $z^\ast=\rho-1$ of $C_\pm$, solid where $C_\pm$ are stable ($\rho<\rho_H=24.74$, Eq. (33)) and dashed where they are unstable. Script: `experiments/31_lorenz_rho.py`.*
 
 For $\rho<1$ the orbit goes to the origin, and for $1<\rho<\rho_H$ it can approach $C_+$ or $C_-$ (the test checks the end points: an orbit started at $(1,1,1)$ ends on $C_-$ or $C_+$ at $\rho=20$, with $z=19$ to $10^{-5}$). Maxima of $z$ nevertheless remain after $t=120$ for values of $\rho$ down to $17.67$, because the orbit either spirals slowly into $C_\pm$ or follows a long chaotic transient; we did not separate these cases. For $\rho$ above about $25$ the maxima fill bands (chaos), and several ranges show only a few thin curves, that is periodic orbits; the widest, read off the figure, lies roughly between $\rho=145$ and $\rho=165$. These $\rho$ values are read off the figure and are approximate. The coexistence of stable fixed points and chaos for $\rho$ just below $\rho_H$ is not resolved by this single-start scan.
 
@@ -870,7 +870,7 @@ Hence $h\circ T=F_4\circ h$: the tent map with $\mu=2$ and the logistic map with
 $$\rho(x)=\frac{1}{\pi\sqrt{x(1-x)}},$$
 the density that we compared with the histogram in Figure 27. This section established that the structure of the chaotic orbit at $r=4$ is that of the doubling map; the next two chapters use the Lyapunov exponent $\ln2$ and the stability multiplier $f'$ to study several maps at once.
 
-One more thing I noticed, which ties back to Section 2.3. The logistic map at $r=4$ has the fixed point $x^*=\tfrac34$, and $F_4'\left(\tfrac34\right)=4-8\cdot\tfrac34=-2$, so it is unstable with $\left|\lambda\right|=2$. In float64 the number $0.75$ is exact and $4\cdot0.75\cdot0.25=0.75$ is exact, so an orbit started at exactly $0.75$ stays there for ever ($60$ iterations checked). Shift the start by $10^{-12}$ and the distance from $0.75$ is $1.1\times10^{-3}$ after $30$ steps, which is $10^{-12}\cdot2^{30}$, and of order $1$ after about $40$ to $50$ steps. So the error doubles each step, as the multiplier says, and an exact start gives an exact orbit while an approximate start does not.
+One more thing I noticed, which ties back to Section 2.3. The logistic map at $r=4$ has the fixed point $x^\ast=\tfrac34$, and $F_4'\left(\tfrac34\right)=4-8\cdot\tfrac34=-2$, so it is unstable with $\left|\lambda\right|=2$. In float64 the number $0.75$ is exact and $4\cdot0.75\cdot0.25=0.75$ is exact, so an orbit started at exactly $0.75$ stays there for ever ($60$ iterations checked). Shift the start by $10^{-12}$ and the distance from $0.75$ is $1.1\times10^{-3}$ after $30$ steps, which is $10^{-12}\cdot2^{30}$, and of order $1$ after about $40$ to $50$ steps. So the error doubles each step, as the multiplier says, and an exact start gives an exact orbit while an approximate start does not.
 
 ### 8.3 Escape for $r>4$ and the Cantor set
 
@@ -978,28 +978,28 @@ Can a small, well-chosen push turn chaotic motion into a stable periodic one? We
 
 ### 10.1 OGY-type parametric control
 
-The unstable fixed point of the logistic map is $x^*=1-\tfrac1{r_0}$ with multiplier $F'(x^*)=2-r_0$ (Section 3.2). At $r_0=3.9$ we have $x^*=0.7436$ and $F'(x^*)=-1.9$, so the point is unstable and repels. Idea: wait until the chaotic orbit comes near $x^*$, and then change the parameter slightly, $r_n=r_0+\delta r_n$, so that the next iterate lands on $x^*$.
+The unstable fixed point of the logistic map is $x^\ast=1-\tfrac1{r_0}$ with multiplier $F'(x^\ast)=2-r_0$ (Section 3.2). At $r_0=3.9$ we have $x^\ast=0.7436$ and $F'(x^\ast)=-1.9$, so the point is unstable and repels. Idea: wait until the chaotic orbit comes near $x^\ast$, and then change the parameter slightly, $r_n=r_0+\delta r_n$, so that the next iterate lands on $x^\ast$.
 
-1. Linearise $x_{n+1}=F(x_n,r_n)$ about $(x^*,r_0)$: $x_{n+1}-x^*\approx\dfrac{\partial F}{\partial x}\left(x_n-x^*\right)+\dfrac{\partial F}{\partial r}\,\delta r_n$.
-2. The partial derivatives at $(x^*,r_0)$ are $\dfrac{\partial F}{\partial x}=r_0(1-2x^*)=2-r_0$ and $\dfrac{\partial F}{\partial r}=x^*(1-x^*)$.
-3. Demand $x_{n+1}-x^*=0$: $(2-r_0)\left(x_n-x^*\right)+x^*(1-x^*)\,\delta r_n=0$.
+1. Linearise $x_{n+1}=F(x_n,r_n)$ about $(x^\ast,r_0)$: $x_{n+1}-x^\ast\approx\dfrac{\partial F}{\partial x}\left(x_n-x^\ast\right)+\dfrac{\partial F}{\partial r}\,\delta r_n$.
+2. The partial derivatives at $(x^\ast,r_0)$ are $\dfrac{\partial F}{\partial x}=r_0(1-2x^\ast)=2-r_0$ and $\dfrac{\partial F}{\partial r}=x^\ast(1-x^\ast)$.
+3. Demand $x_{n+1}-x^\ast=0$: $(2-r_0)\left(x_n-x^\ast\right)+x^\ast(1-x^\ast)\,\delta r_n=0$.
 4. Solve for $\delta r_n$:
-$$\delta r_n=-\frac{2-r_0}{x^*(1-x^*)}\left(x_n-x^*\right). \tag{43}$$
+$$\delta r_n=-\frac{2-r_0}{x^\ast(1-x^\ast)}\left(x_n-x^\ast\right). \tag{43}$$
 At $r_0=3.9$ the coefficient is $+9.97$.
 
-The rule is applied only when $\left|x_n-x^*\right|<\eta$ (the linearisation is only valid close to $x^*$), and $\left|\delta r_n\right|$ is clipped at $\delta r_{\max}$. We use $\eta=0.02$ and $\delta r_{\max}=0.1$ and start $1000$ orbits from uniformly random $x_0$ (seed 1). By Eq. (46) the unclipped $\delta r$ at $\left|x_n-x^*\right|=\eta$ would be $0.199$, so the clip is active near the edge of the window; it is the largest error that can be corrected in one step that is limited, by about $0.1\times x^*(1-x^*)/\left|2-r_0\right|\approx0.010$.
+The rule is applied only when $\left|x_n-x^\ast\right|<\eta$ (the linearisation is only valid close to $x^\ast$), and $\left|\delta r_n\right|$ is clipped at $\delta r_{\max}$. We use $\eta=0.02$ and $\delta r_{\max}=0.1$ and start $1000$ orbits from uniformly random $x_0$ (seed 1). By Eq. (46) the unclipped $\delta r$ at $\left|x_n-x^\ast\right|=\eta$ would be $0.199$, so the clip is active near the edge of the window; it is the largest error that can be corrected in one step that is limited, by about $0.1\times x^\ast(1-x^\ast)/\left|2-r_0\right|\approx0.010$.
 
-All $1000$ orbits are captured within $5000$ steps. The capture time (the first step after which the orbit stays within $10^{-8}$ of $x^*$) has mean $75.3$, median $52$ and maximum $600$ steps. After capture $\left|x_n-x^*\right|<10^{-8}$ for every orbit, and the applied $\left|\delta r\right|$ never exceeds $\delta r_{\max}=0.1$ (both asserted in the script). After capture the error shrinks quadratically, as expected: the linear term of the error vanishes by construction and what is left is the second-order term from the curvature of $F$ (`tests/test_control.py`).
+All $1000$ orbits are captured within $5000$ steps. The capture time (the first step after which the orbit stays within $10^{-8}$ of $x^\ast$) has mean $75.3$, median $52$ and maximum $600$ steps. After capture $\left|x_n-x^\ast\right|<10^{-8}$ for every orbit, and the applied $\left|\delta r\right|$ never exceeds $\delta r_{\max}=0.1$ (both asserted in the script). After capture the error shrinks quadratically, as expected: the linear term of the error vanishes by construction and what is left is the second-order term from the curvature of $F$ (`tests/test_control.py`).
 
 ![OGY control time series](figures/control/ogy_timeseries.png)
 
-*Figure 65. OGY control of the logistic map, $r_0=3.9$, $\eta=0.02$, $\delta r_{\max}=0.1$, for a start with the median capture time. Top: $x_n$ (the dotted line is $x^*$, the dashed vertical line marks capture). Bottom: the parameter change $\delta r_n$, zero until the orbit enters the window. Script: `experiments/19_control_ogy.py`.*
+*Figure 65. OGY control of the logistic map, $r_0=3.9$, $\eta=0.02$, $\delta r_{\max}=0.1$, for a start with the median capture time. Top: $x_n$ (the dotted line is $x^\ast$, the dashed vertical line marks capture). Bottom: the parameter change $\delta r_n$, zero until the orbit enters the window. Script: `experiments/19_control_ogy.py`.*
 
 ![OGY capture times](figures/control/ogy_capture_time_hist.png)
 
 *Figure 66. Left: histogram of the capture times of the $1000$ orbits. Right: mean capture time against $\eta$ (log-log) with the line $\propto1/\eta$ (dotted). Script: `experiments/19_control_ogy.py`.*
 
-**Scaling with the window.** The probability per step that the chaotic orbit enters a window of width $2\eta$ around $x^*$ is proportional to $\eta$, so the mean waiting time is expected to be proportional to $1/\eta$ (a heuristic argument). Numerically the mean capture time is $149.6$ for $\eta=0.01$ and $75.3$ for $\eta=0.02$, a ratio $1.99$. For $\eta=0.04$ the mean is $70.9$, no better than at $\eta=0.02$: once the window is wider than the range in which the clipped control can correct the error, widening it does not help. We state this as an observation; we did not study it further.
+**Scaling with the window.** The probability per step that the chaotic orbit enters a window of width $2\eta$ around $x^\ast$ is proportional to $\eta$, so the mean waiting time is expected to be proportional to $1/\eta$ (a heuristic argument). Numerically the mean capture time is $149.6$ for $\eta=0.01$ and $75.3$ for $\eta=0.02$, a ratio $1.99$. For $\eta=0.04$ the mean is $70.9$, no better than at $\eta=0.02$: once the window is wider than the range in which the clipped control can correct the error, widening it does not help. We state this as an observation; we did not study it further.
 
 ### 10.2 Threshold (limiter) control
 
@@ -1342,7 +1342,7 @@ chaos-dynamics/
 ## 18. Glossary
 
 - **Orbit, trajectory:** the sequence of states (map) or the curve in phase space (flow) from one initial condition.
-- **Fixed point:** a state that does not change, $F(x^*)=x^*$ or $f(x^*)=0$.
+- **Fixed point:** a state that does not change, $F(x^\ast)=x^\ast$ or $f(x^\ast)=0$.
 - **Periodic orbit, period-$p$ cycle:** an orbit that returns to its start after $p$ steps and not before.
 - **Attractor:** a set that nearby orbits approach as time goes on.
 - **Basin of attraction:** the set of initial conditions that approach a given attractor.
