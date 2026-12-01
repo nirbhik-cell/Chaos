@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaos"
+version = "0.1.0"
+description = "Maps, flows and the route to chaos"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "matplotlib", "tqdm"]
+
+[project.optional-dependencies]
+fast = ["numba"]
+dev = ["pytest", "ruff", "sympy", "numba", "mpmath"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
