@@ -76,7 +76,7 @@ with slope parameter $\mu$. We use $\mu=2$ and $\mu=1.99$.
 
 ![Tent map graph](figures/maps/tent_graph.png)
 
-*Figure 1. The tent map, Eq. (3) with $\mu=2$, on a grid of 500 points. The map stretches $[0,\tfrac12]$ onto $[0,1]$ and folds $[\tfrac12,1]$ back onto $[0,1]$. Script: `experiments/01_tent_map.py`.*
+Figure 1. The tent map, Eq. (3) with $\mu=2$, on a grid of 500 points. The map stretches $[0,\tfrac12]$ onto $[0,1]$ and folds $[\tfrac12,1]$ back onto $[0,1]$. Script: `experiments/01_tent_map.py`.
 
 **Stretching and folding.** On the left branch, $x<\tfrac12$, Eq. (3) reads $x_{n+1}=1-\mu\left(\tfrac12-x_n\right)=\left(1-\tfrac\mu2\right)+\mu x_n$, a stretch by the factor $\mu$. On the right branch, $x>\tfrac12$, it reads $x_{n+1}=1-\mu\left(x_n-\tfrac12\right)=\left(1+\tfrac\mu2\right)-\mu x_n$, a stretch by $\mu$ combined with a reflection. The reflection is the fold.
 
@@ -100,7 +100,7 @@ with $a=2$ (the doubling map) and $a=1.99$ as a control.
 
 ![Shift map graph](figures/maps/shift_graph.png)
 
-*Figure 2. The shift map, Eq. (7) with $a=2$. The two branches are drawn separately, so there is no vertical segment at $x=\tfrac12$ (the original script joined all points with one line and drew a false segment). Script: `experiments/02_shift_map_precision.py`.*
+Figure 2. The shift map, Eq. (7) with $a=2$. The two branches are drawn separately, so there is no vertical segment at $x=\tfrac12$ (the original script joined all points with one line and drew a false segment). Script: `experiments/02_shift_map_precision.py`.
 
 **Circle picture.** Identifying $0$ with $1$ turns $[0,1)$ into a circle. Then Eq. (7) with $a=2$ wraps the circle twice around itself.
 
@@ -146,35 +146,35 @@ So the collapse iteration is $53-t$. For $t=0$ (odd $k$, half of all seeds) it i
 
 ![Float64 versus exact orbit](figures/precision/shift_float_vs_exact.png)
 
-*Figure 3. Error of the float64 orbit of the doubling map against the exact orbit computed with `fractions.Fraction`, for $x_0=\tfrac13$ (not representable in binary). The float start differs from $\tfrac13$ by about $10^{-17}$, and the error grows like $2^{n-55}$ (dashed) until it saturates at order one near $n\approx54$. Script: `experiments/02_shift_map_precision.py`.*
+Figure 3. Error of the float64 orbit of the doubling map against the exact orbit computed with `fractions.Fraction`, for $x_0=\tfrac13$ (not representable in binary). The float start differs from $\tfrac13$ by about $10^{-17}$, and the error grows like $2^{n-55}$ (dashed) until it saturates at order one near $n\approx54$. Script: `experiments/02_shift_map_precision.py`.
 
 For the $500$ seeds drawn with `numpy.random.default_rng(1).random(500)` the collapse iteration equals $53-t$ in every case (this is asserted in `tests/test_maps.py`). The collapse happened at iterations $39$ to $53$; $237$ of the $500$ collapsed at exactly $53$, $131$ at $52$ and $67$ at $51$, close to the expected fractions $\tfrac12,\tfrac14,\tfrac18$ for $t=0,1,2$.
 
 ![Collapse iteration histogram](figures/precision/shift_collapse_iteration_hist.png)
 
-*Figure 4. Iteration at which the float64 doubling map first equals $0$, for $500$ seeds from `default_rng(1).random(500)`. With slope $1.99$ none of the $500$ orbits reached $0$ in $300$ iterations (the control). Script: `experiments/02_shift_map_precision.py`.*
+Figure 4. Iteration at which the float64 doubling map first equals $0$, for $500$ seeds from `default_rng(1).random(500)`. With slope $1.99$ none of the $500$ orbits reached $0$ in $300$ iterations (the control). Script: `experiments/02_shift_map_precision.py`.
 
 **The original seeds.** The original scripts also seeded from `os.urandom(8)` divided by $2^{64}-1$. A $64$-bit integer is rounded to float64, but a float below $\tfrac12$ keeps finer bits than $k/2^{53}$ (its significand sits at a smaller power of two). The collapse iteration is then minus the exponent of the lowest set bit, which can exceed $53$. With $500$ seeds of this form drawn from `default_rng(1)` the collapse came at iterations $40$ to $61$, and $34\%$ came after $53$ (Figure 5). So the statement "$53$ every time" holds for the $k/2^{53}$ seeds (and so for Python's `random.random()`), but not exactly for the `os.urandom` seeds. The lowest-bit rule is asserted in `tests/test_maps.py`. A comment in the original tent script attributes the collapse to "error at 65th bit"; the relevant count is the $53$-bit significand (the notes also mention the $64$-bit CPU), together with the position of the lowest set bit.
 
 ![Collapse for 64-bit seeds](figures/precision/shift_collapse_urandom_style_hist.png)
 
-*Figure 5. As Figure 4, for seeds $u/(2^{64}-1)$ with $u$ a uniform $64$-bit integer (a seeded stand-in for `os.urandom`). The dotted line marks $n=53$. Script: `experiments/02_shift_map_precision.py`.*
+Figure 5. As Figure 4, for seeds $u/(2^{64}-1)$ with $u$ a uniform $64$-bit integer (a seeded stand-in for `os.urandom`). The dotted line marks $n=53$. Script: `experiments/02_shift_map_precision.py`.
 
 **The tent map.** The tent map at $\mu=2$ collapses as well, one iteration later than the doubling map in all $500$ seeds (range $40$ to $54$), and the control $\mu=1.99$ never reached $0$ (Figure 6). The reason for the one-step delay: for $\mu=2$ the tent orbit is the doubling orbit with some points reflected, $x\to1-x$. When the doubling orbit reaches $0$ it passed through $\tfrac12$ one step earlier, and $\mathrm{tent}\left(\tfrac12\right)=1$, $\mathrm{tent}(1)=0$. This is why the two orbits differ by exactly one step; we checked the offset on all $500$ seeds (`tests/test_maps.py`) and did not prove it for general seeds.
 
 ![Tent collapse histogram](figures/precision/tent_collapse_iteration_hist.png)
 
-*Figure 6. As Figure 4, for the tent map at $\mu=2$ (collapse) and at $\mu=1.99$ (no collapse, count in the title). Script: `experiments/02_shift_map_precision.py`.*
+Figure 6. As Figure 4, for the tent map at $\mu=2$ (collapse) and at $\mu=1.99$ (no collapse, count in the title). Script: `experiments/02_shift_map_precision.py`.
 
 For the single seed $x_0=0.5118216247002567$ (`default_rng(1).random()`) the tent orbit with $\mu=2$ reaches $0$ at $n=52$, and with $\mu=1.99$ it stays chaotic (Figures 7 and 8).
 
 ![Tent map time series, mu = 2](figures/maps/tent_timeseries_mu2.png)
 
-*Figure 7. Tent map, $\mu=2$, $x_0=0.5118216247002567$, $100$ iterations. The orbit is chaotic and then falls to exactly $0$ at $n=52$. Script: `experiments/01_tent_map.py`.*
+Figure 7. Tent map, $\mu=2$, $x_0=0.5118216247002567$, $100$ iterations. The orbit is chaotic and then falls to exactly $0$ at $n=52$. Script: `experiments/01_tent_map.py`.
 
 ![Tent map time series, mu = 1.99](figures/maps/tent_timeseries_mu1p99.png)
 
-*Figure 8. Same seed with $\mu=1.99$. No collapse. Script: `experiments/01_tent_map.py`.*
+Figure 8. Same seed with $\mu=1.99$. No collapse. Script: `experiments/01_tent_map.py`.
 
 At $\mu=1.99$ the multiplication is no longer an exact shift of the binary digits, and numerically the orbit does not reach $0$ (none of $500$ seeds did within $300$ iterations). We have not derived why. Eq. (6) still gives $\lambda=\ln1.99>0$, so the system is chaotic. The conclusion is that finite precision does not just add small errors to a chaotic orbit: at slope exactly $2$ it replaces the orbit by a different one that ends at a fixed point. This is also the cleanest numerical demonstration of sensitive dependence: an exact start gives an exact orbit, an approximate start does not.
 
@@ -221,7 +221,7 @@ The factor $r x_n$ is growth, and the factor $\left(1-x_n\right)$ is the limit f
 
 ![Logistic map graph](figures/maps/logistic_graph.png)
 
-*Figure 9. The map $F_r(x)=rx(1-x)$ for $r=0,1,2,3,4$, each drawn separately, with the line $x_{n+1}=x_n$ (dotted). The original figure joined the curves into one polyline and was labelled "time evolution". Script: `experiments/03_logistic_map.py`.*
+Figure 9. The map $F_r(x)=rx(1-x)$ for $r=0,1,2,3,4$, each drawn separately, with the line $x_{n+1}=x_n$ (dotted). The original figure joined the curves into one polyline and was labelled "time evolution". Script: `experiments/03_logistic_map.py`.
 
 ### 3.2 Fixed points and the transcritical bifurcation
 
@@ -305,17 +305,17 @@ We checked Eq. (13), Eq. (14) and the end points of Eq. (15) with sympy and nume
 
 ![n-th iterates at r = 3](figures/maps/logistic_iterates_r3.png)
 
-*Figure 10. The iterates $F^n(x)$ for $n=1,2,4,8$ at $r=3$, with the line $y=x$ (dotted). The curve $F^2$ touches the diagonal at $x=\tfrac23$ with slope $F'(x^\ast)^2=1$, the marginal fixed point of Section 3.2. The value of $n$ in the original figure `Figure_3.png` was typed at a prompt and is not recorded. Script: `experiments/03_logistic_map.py`.*
+Figure 10. The iterates $F^n(x)$ for $n=1,2,4,8$ at $r=3$, with the line $y=x$ (dotted). The curve $F^2$ touches the diagonal at $x=\tfrac23$ with slope $F'(x^\ast)^2=1$, the marginal fixed point of Section 3.2. The value of $n$ in the original figure `Figure_3.png` was typed at a prompt and is not recorded. Script: `experiments/03_logistic_map.py`.
 
 **Cobweb diagrams.** A cobweb draws the orbit on the graph of the map: from $(x_n,0)$ go vertically to the curve at $(x_n,x_{n+1})$, then horizontally to the diagonal at $(x_{n+1},x_{n+1})$, and repeat.
 
 ![Cobweb diagrams of the logistic map](figures/maps/cobweb_logistic_grid.png)
 
-*Figure 11. Cobwebs of the logistic map from $x_0=0.2$ (60 steps). $r=2.8$: the orbit spirals into the fixed point $1-\tfrac1r=0.643$. $r=3.2$: it settles on a rectangle, the period-2 orbit of Eq. (13). $r=3.5$: a period-4 cycle. $r=3.9$: no repetition. Script: `experiments/06_cobweb_and_windows.py`.*
+Figure 11. Cobwebs of the logistic map from $x_0=0.2$ (60 steps). $r=2.8$: the orbit spirals into the fixed point $1-\tfrac1r=0.643$. $r=3.2$: it settles on a rectangle, the period-2 orbit of Eq. (13). $r=3.5$: a period-4 cycle. $r=3.9$: no repetition. Script: `experiments/06_cobweb_and_windows.py`.
 
 ![Cobweb diagrams of the tent map](figures/maps/cobweb_tent.png)
 
-*Figure 12. Cobwebs of the tent map from $x_0=0.2$ (40 steps), for $\mu=1.5$ and $\mu=2$. Script: `experiments/06_cobweb_and_windows.py`.*
+Figure 12. Cobwebs of the tent map from $x_0=0.2$ (40 steps), for $\mu=1.5$ and $\mu=2$. Script: `experiments/06_cobweb_and_windows.py`.
 
 ### 3.4 Time series at $r=3.5$
 
@@ -323,7 +323,7 @@ For $r=3.5$ the orbit from $x_0=0.456$ settles after a transient onto a cycle of
 
 ![Time series at r = 3.5](figures/maps/logistic_timeseries_r3p5.png)
 
-*Figure 13. Logistic map at $r=3.5$, $x_0=0.456$, $100$ iterations. After a short transient the orbit cycles through four values. Script: `experiments/03_logistic_map.py`.*
+Figure 13. Logistic map at $r=3.5$, $x_0=0.456$, $100$ iterations. After a short transient the orbit cycles through four values. Script: `experiments/03_logistic_map.py`.
 
 The notes describe this series as hopping $x_0\to x_1\to x_2\to x_0$, which would be period $3$. The saved figure and the numbers above show period $4$, so we corrected the text. The period-4 cycle exists for $r$ above the second doubling at $1+\sqrt6\approx3.4495$ (Eq. (15)), and its superstable value is $R_2=3.4986$ (table in Section 3.5), so $r=3.5$ lies slightly above $R_2$; the numerical orbit confirms that the cycle is stable there.
 
@@ -335,23 +335,23 @@ The bifurcation diagram plots the long-time values of $x_n$ against $r$. For eac
 
 ![Logistic iterates with transients](figures/bifurcation/logistic_with_transients.png)
 
-*Figure 14. The first $60$ iterates from $x_0=\tfrac12$ for $r\in[2.7,4]$, with iterates of equal $n$ joined across $r$. Script: `experiments/04_bifurcation_diagram.py`.*
+Figure 14. The first $60$ iterates from $x_0=\tfrac12$ for $r\in[2.7,4]$, with iterates of equal $n$ joined across $r$. Script: `experiments/04_bifurcation_diagram.py`.
 
 ![Original web.png](figures/bifurcation/web_original.png)
 
-*Figure 15. The original figure (`figures/bifurcation/web_original.png`) from the first draft of the project, for comparison with Figure 14. Its script is not in the repository.*
+Figure 15. The original figure (`figures/bifurcation/web_original.png`) from the first draft of the project, for comparison with Figure 14. Its script is not in the repository.
 
 ![Bifurcation diagram, full range](figures/bifurcation/logistic_full.png)
 
-*Figure 16. Bifurcation diagram of Eq. (10) for $r\in[0,4]$: $10^4$ values of $r$, $2000$ transient iterations discarded, $1000$ plotted. Script: `experiments/04_bifurcation_diagram.py`.*
+Figure 16. Bifurcation diagram of Eq. (10) for $r\in[0,4]$: $10^4$ values of $r$, $2000$ transient iterations discarded, $1000$ plotted. Script: `experiments/04_bifurcation_diagram.py`.
 
 ![Bifurcation diagram, 2.7 to 4](figures/bifurcation/logistic_2p7_4.png)
 
-*Figure 17. The same for $r\in[2.7,4]$. The fixed point loses stability at $r=3$, the period-2 orbit at $r=1+\sqrt6\approx3.449$, and so on. Script: `experiments/04_bifurcation_diagram.py`.*
+Figure 17. The same for $r\in[2.7,4]$. The fixed point loses stability at $r=3$, the period-2 orbit at $r=1+\sqrt6\approx3.449$, and so on. Script: `experiments/04_bifurcation_diagram.py`.
 
 ![Zoom on the onset of chaos](figures/bifurcation/logistic_zoom_chaos_onset.png)
 
-*Figure 18. Zoom on $r\in[3.4,3.7]$. Script: `experiments/04_bifurcation_diagram.py`.*
+Figure 18. Zoom on $r\in[3.4,3.7]$. Script: `experiments/04_bifurcation_diagram.py`.
 
 **Super-stable orbits.** A $2^n$-cycle is superstable at the value $R_n$ of $r$ where it contains the critical point $x=\tfrac12$ (there $F'=0$, so $\lambda=0$ by Eq. (9)). The condition is $F_r^{2^n}\left(\tfrac12\right)=\tfrac12$. For $n=0$ this gives $R_0=2$, since $F_2\left(\tfrac12\right)=\tfrac12$. For $n=1$: $F_r\left(\tfrac12\right)=\tfrac r4$ and $F_r\left(\tfrac r4\right)=\tfrac12$ give $r^3-4r^2+8=0$, which factors as $(r-2)\left(r^2-2r-4\right)=0$, so $R_1=1+\sqrt5\approx3.2361$. For larger $n$ we solve the equation numerically with a bracketed root finder (SciPy's `brentq`), starting the bracket from a guess extrapolated with the ratio $4.67$. The guess only places the search window; the roots themselves are computed.
 
@@ -373,7 +373,7 @@ $$\delta_n=\frac{R_n-R_{n-1}}{R_{n+1}-R_n}\ \xrightarrow{\,n\to\infty\,}\ \delta
 
 ![Feigenbaum table](figures/bifurcation/feigenbaum_table.png)
 
-*Figure 19. The same table as a figure. The last column compares with the literature value $\delta=4.669201609\ldots$ (Feigenbaum 1978), which is not an input to the calculation. Script: `experiments/05_feigenbaum.py`; values in `docs/feigenbaum_values.csv`.*
+Figure 19. The same table as a figure. The last column compares with the literature value $\delta=4.669201609\ldots$ (Feigenbaum 1978), which is not an input to the calculation. Script: `experiments/05_feigenbaum.py`; values in `docs/feigenbaum_values.csv`.
 
 The ratios converge to the literature value, with the difference shrinking at each step from $n=3$ on. For the accumulation point we extrapolate our own $R_7$, $R_8$, $R_9$ with Aitken's $\Delta^2$ formula and find $r_\infty\approx3.5699457$, in agreement with the literature value $3.5699456\ldots$ (`tests/test_periodic_points.py`).
 
@@ -385,7 +385,7 @@ Inside the chaotic region the diagram has white bands, the periodic windows. We 
 
 ![Period of the attractor against r](figures/bifurcation/period_staircase.png)
 
-*Figure 20. Period of the attractor against $r$ (blank where it exceeds $64$ or the orbit is chaotic). The widest window of each period $3,5,6,7$ is listed in `docs/period_windows.csv`. Script: `experiments/15_periodic_windows.py`.*
+Figure 20. Period of the attractor against $r$ (blank where it exceeds $64$ or the orbit is chaotic). The widest window of each period $3,5,6,7$ is listed in `docs/period_windows.csv`. Script: `experiments/15_periodic_windows.py`.
 
 **The period-3 window.** Odd-period windows are born not by period doubling but by a *tangent* (saddle-node) bifurcation: a pair of period-3 points appears out of nowhere. The onset is where two of the roots of $F^3(x)=x$ coincide. $F^3(x)-x$ is a polynomial of degree $8$ in $x$; dividing out the factor $x\left[rx-(r-1)\right]$ of the fixed points leaves a degree-$6$ polynomial $Q(x)$, which we cannot factor by hand. Its discriminant with respect to $x$ vanishes where two roots coincide. Computer algebra (sympy, `tests/test_periodic_points.py`) gives
 $$\mathrm{disc}_x\,Q=r^{30}\left(r^2-5r+7\right)^2\left(r^2-2r-7\right)^3\left(r^2+r+1\right)^2.$$
@@ -404,21 +404,21 @@ The end points are the first and last grid points at which the detected period e
 
 ![Zoom on the period-3 window](figures/bifurcation/logistic_zoom_period3.png)
 
-*Figure 21. Zoom on $r\in[3.8,3.9]$. Script: `experiments/04_bifurcation_diagram.py`.*
+Figure 21. Zoom on $r\in[3.8,3.9]$. Script: `experiments/04_bifurcation_diagram.py`.
 
 ![The period-3 cascade](figures/bifurcation/period3_cascade.png)
 
-*Figure 22. The period-3 window and its period-doubling cascade, with $r_c=1+\sqrt8$ marked (dotted). Script: `experiments/15_periodic_windows.py`.*
+Figure 22. The period-3 window and its period-doubling cascade, with $r_c=1+\sqrt8$ marked (dotted). Script: `experiments/15_periodic_windows.py`.
 
 **Intermittency.** Just below $r_c$ there is no stable period-3 orbit, but $F^3$ passes close to the diagonal, so an orbit lingers near the ghost of the 3-cycle ("laminar" phases) before a burst of irregular motion. We take $y_k=x_{3k}$ and call a step laminar when $\left|y_{k+1}-y_k\right|<0.02$. For a tangent bifurcation the mean laminar length is expected to scale as $\varepsilon^{-1/2}$ with $\varepsilon=r_c-r$ (literature result).
 
 ![Intermittent time series](figures/bifurcation/intermittency_series.png)
 
-*Figure 23. Logistic map at $r=r_c-10^{-3}$. Stretches near a 3-cycle alternate with bursts. Script: `experiments/15_periodic_windows.py`.*
+Figure 23. Logistic map at $r=r_c-10^{-3}$. Stretches near a 3-cycle alternate with bursts. Script: `experiments/15_periodic_windows.py`.
 
 ![Scaling of laminar length](figures/bifurcation/intermittency_scaling.png)
 
-*Figure 24. Mean laminar length against $\varepsilon=r_c-r$ on log-log axes, with a fitted power law and the line $\varepsilon^{-1/2}$ (dotted). The fit over $10^{-5}\le\varepsilon\le10^{-2.5}$ gives mean length $\propto\varepsilon^{-0.480}$, close to but not exactly the expected $-0.5$; the laminar threshold $0.02$ is our choice and the fit range is finite, so we do not claim more than agreement to about $4\%$. Script: `experiments/15_periodic_windows.py`.*
+Figure 24. Mean laminar length against $\varepsilon=r_c-r$ on log-log axes, with a fitted power law and the line $\varepsilon^{-1/2}$ (dotted). The fit over $10^{-5}\le\varepsilon\le10^{-2.5}$ gives mean length $\propto\varepsilon^{-0.480}$, close to but not exactly the expected $-0.5$; the laminar threshold $0.02$ is our choice and the fit range is finite, so we do not claim more than agreement to about $4\%$. Script: `experiments/15_periodic_windows.py`.
 
 ### 3.7 Lyapunov exponent and invariant density
 
@@ -432,17 +432,17 @@ For $r=4$ we find $\lambda=0.6932$ using $2\times10^5$ iterates, against $\ln2=0
 
 ![Lyapunov exponent of the logistic map](figures/bifurcation/lyapunov_logistic.png)
 
-*Figure 25. Lyapunov exponent $\lambda(r)$ of the logistic map for $r\in[2.5,4]$ (4000 values of $r$, $2\times10^4$ iterates each, after 1000 discarded). The dotted line is $\ln 2$. Script: `experiments/07_lyapunov_maps.py`.*
+Figure 25. Lyapunov exponent $\lambda(r)$ of the logistic map for $r\in[2.5,4]$ (4000 values of $r$, $2\times10^4$ iterates each, after 1000 discarded). The dotted line is $\ln 2$. Script: `experiments/07_lyapunov_maps.py`.
 
 ![Bifurcation diagram with Lyapunov exponent](figures/bifurcation/bifurcation_with_lyapunov.png)
 
-*Figure 26. Bifurcation diagram with $\lambda(r)$ below on the same $r$ axis. $\lambda<0$ in the periodic windows, $\lambda=0$ at each doubling, and the sharp dips below zero inside the chaotic region mark the windows. Script: `experiments/07_lyapunov_maps.py`.*
+Figure 26. Bifurcation diagram with $\lambda(r)$ below on the same $r$ axis. $\lambda<0$ in the periodic windows, $\lambda=0$ at each doubling, and the sharp dips below zero inside the chaotic region mark the windows. Script: `experiments/07_lyapunov_maps.py`.
 
 **Natural invariant density.** The long-time histogram of an orbit, normalised to area $1$, approximates the density $\rho(x)$ with which the orbit visits each part of the interval.
 
 ![Invariant densities](figures/bifurcation/invariant_density.png)
 
-*Figure 27. Histograms of a long orbit ($10^6$ points, seed 1). Left: tent map, $\mu=1.99$ (the case $\mu=2$ cannot be shown because of the collapse of Section 2.3); the density is nearly uniform apart from a dip near $x=0$, since the orbit lives in $\left[1-\tfrac\mu2,1\right]=[0.005,1]$. Middle: logistic map at $r=4$ against the exact density $\rho(x)=1/\left(\pi\sqrt{x(1-x)}\right)$ (black). Right: logistic map at $r=3.8$, a spiky density with no simple formula. Script: `experiments/07_lyapunov_maps.py`.*
+Figure 27. Histograms of a long orbit ($10^6$ points, seed 1). Left: tent map, $\mu=1.99$ (the case $\mu=2$ cannot be shown because of the collapse of Section 2.3); the density is nearly uniform apart from a dip near $x=0$, since the orbit lives in $\left[1-\tfrac\mu2,1\right]=[0.005,1]$. Middle: logistic map at $r=4$ against the exact density $\rho(x)=1/\left(\pi\sqrt{x(1-x)}\right)$ (black). Right: logistic map at $r=3.8$, a spiky density with no simple formula. Script: `experiments/07_lyapunov_maps.py`.
 
 The density at $r=4$ is derived in Section 8.2 from the conjugacy with the tent map; the agreement in the middle panel is a numerical check of that result. So we have the cascade, its universal ratio and the role of $\lambda$. Next we move from maps to flows, and Section 6 comes back to the same tools (fixed points, Lyapunov exponents, bifurcation diagrams).
 
@@ -463,7 +463,7 @@ We test this numerically on the logistic map. For $r=3.2,\,3.5,\,3.74,\,3.84$ (i
 
 ![Periods present](figures/bifurcation/sharkovskii_table.png)
 
-*Figure 28. The same counts as a figure (green: periods present, red: none). Script: `experiments/33_sharkovskii.py`.*
+Figure 28. The same counts as a figure (green: periods present, red: none). Script: `experiments/33_sharkovskii.py`.
 
 The table agrees with the theorem. In the period-3 window every period from $1$ to $10$ occurs. In the period-5 window, period $3$ is absent but periods $5,6,7,8,9,10$ and $4,2,1$ are present, which is what $5\triangleright q$ allows (every $q$ except $3$). With a period-4 attractor only $4,2,1$ occur, and with a period-2 attractor only $2,1$. We checked these four values of $r$ only, and up to period $10$.
 
@@ -496,11 +496,11 @@ has growth rate $r$ and carrying capacity $K$. Its fixed points are $N^\ast=0$ a
 
 ![Growth rate](figures/flows/logistic_growth_rate.png)
 
-*Figure 29. The growth rate $\dot N=2N(1-N/10)$ against $N$ (this is the parameter set $r=2$, $K=10$ of the original `logistic.py`). Script: `experiments/08_flows_1d_stability.py`.*
+Figure 29. The growth rate $\dot N=2N(1-N/10)$ against $N$ (this is the parameter set $r=2$, $K=10$ of the original `logistic.py`). Script: `experiments/08_flows_1d_stability.py`.
 
 ![Phase line](figures/flows/phase_line.png)
 
-*Figure 30. Phase lines of Eq. (21) with $K=5$, for $r=+1$ and $r=-1$. Arrows show the direction of motion; filled dots are stable and open dots unstable fixed points. Script: `experiments/08_flows_1d_stability.py`.*
+Figure 30. Phase lines of Eq. (21) with $K=5$, for $r=+1$ and $r=-1$. Arrows show the direction of motion; filled dots are stable and open dots unstable fixed points. Script: `experiments/08_flows_1d_stability.py`.
 
 **Closed-form solution.** Eq. (21) is separable.
 
@@ -518,7 +518,7 @@ At $t_*$ the solution diverges. This is the opposite of the intuition from the e
 
 ![Trajectories of the logistic equation](figures/flows/logistic_trajectories.png)
 
-*Figure 31. Solutions of Eq. (21), $K=5$, for $N_0\in\{0.1,2.5,5,7.5,10\}$. Left: $r=+1$, all start points other than $0$ approach $N=K$. Right: $r=-1$, orbits below $K$ decay to $0$, the orbit at $N_0=K$ stays, and those above $K$ blow up in finite time $t_*$ of Eq. (23); the integration is stopped at $N=10^3$ by a terminal event. For $r=+1$ the numerical solution agrees with Eq. (22) to better than $10^{-8}$ (asserted in the script). Script: `experiments/08_flows_1d_stability.py`.*
+Figure 31. Solutions of Eq. (21), $K=5$, for $N_0\in\{0.1,2.5,5,7.5,10\}$. Left: $r=+1$, all start points other than $0$ approach $N=K$. Right: $r=-1$, orbits below $K$ decay to $0$, the orbit at $N_0=K$ stays, and those above $K$ blow up in finite time $t_*$ of Eq. (23); the integration is stopped at $N=10^3$ by a terminal event. For $r=+1$ the numerical solution agrees with Eq. (22) to better than $10^{-8}$ (asserted in the script). Script: `experiments/08_flows_1d_stability.py`.
 
 ### 4.3 Existence, uniqueness and the absence of oscillations
 
@@ -536,7 +536,7 @@ The flow $\dot x=x-x^3$ comes from $V(x)=-\tfrac12x^2+\tfrac14x^4$, the double w
 
 ![Double-well potential](figures/flows/double_well.png)
 
-*Figure 32. The potential $V(x)=-\tfrac12x^2+\tfrac14x^4$ of $\dot x=x-x^3$ with its minima at $x=\pm1$ marked. Script: `experiments/09_potentials_and_bifurcations_1d.py`.*
+Figure 32. The potential $V(x)=-\tfrac12x^2+\tfrac14x^4$ of $\dot x=x-x^3$ with its minima at $x=\pm1$ marked. Script: `experiments/09_potentials_and_bifurcations_1d.py`.
 
 ### 4.5 Numerical integration
 
@@ -550,7 +550,7 @@ We state the orders of the midpoint and RK4 methods as the standard results (see
 
 ![Convergence of numerical methods](figures/flows/convergence_orders.png)
 
-*Figure 33. Global error at $t=2$ against step size on log-log axes. The fitted slopes are $0.99$ (Euler), $1.97$ (midpoint) and $3.97$ (RK4), as expected for orders $1$, $2$, $4$. The test requires the RK4 slope to lie between $3.8$ and $4.2$. Script: `experiments/10_numerical_methods.py`.*
+Figure 33. Global error at $t=2$ against step size on log-log axes. The fitted slopes are $0.99$ (Euler), $1.97$ (midpoint) and $3.97$ (RK4), as expected for orders $1$, $2$, $4$. The test requires the RK4 slope to lie between $3.8$ and $4.2$. Script: `experiments/10_numerical_methods.py`.
 
 For the chaotic systems of Section 6 we use SciPy's `solve_ivp` with the `DOP853` method and tolerances $r_{\rm tol}=10^{-10}$, $a_{\rm tol}=10^{-12}$ instead of the default ones ($10^{-3}$, $10^{-6}$), which are too loose when small errors grow exponentially. So $f'(x^\ast)$ controls linear stability, and the integrators work. Next, what happens when $f'(x^\ast)=0$.
 
@@ -562,7 +562,7 @@ This is a one-dimensional flow with a single fixed point $Q^\ast=CV_0$. The deri
 
 ![RC circuit](figures/flows/rc_circuit.png)
 
-*Figure 34. Charge on a capacitor against time for $Q_0=0,\,1.5,\,4.5$, $R=2$, $C=0.5$, $V_0=3$. All curves approach $Q^\ast=CV_0=1.5$ (dotted) with time constant $RC=1$. Script: `experiments/32_rc_and_laser.py`.*
+Figure 34. Charge on a capacitor against time for $Q_0=0,\,1.5,\,4.5$, $R=2$, $C=0.5$, $V_0=3$. All curves approach $Q^\ast=CV_0=1.5$ (dotted) with time constant $RC=1$. Script: `experiments/32_rc_and_laser.py`.
 
 ## 5. Bifurcations of flows
 
@@ -574,7 +574,7 @@ The normal form is $\dot x=r+x^2$. For $r<0$ the fixed points are $x^\ast=\pm\sq
 
 ![Saddle-node bifurcation](figures/flows/saddle_node.png)
 
-*Figure 35. Fixed points of $\dot x=r+x^2$ against $r$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.*
+Figure 35. Fixed points of $\dot x=r+x^2$ against $r$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.
 
 **Why this is the generic form.** Take $\dot x=r-x-e^{-x}$.
 
@@ -592,7 +592,7 @@ The normal form is $\dot x=rx-x^2$. Its fixed points are $x^\ast=0$ and $x^\ast=
 
 ![Transcritical bifurcation](figures/flows/transcritical.png)
 
-*Figure 36. Fixed points of $\dot x=rx-x^2$ against $r$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.*
+Figure 36. Fixed points of $\dot x=rx-x^2$ against $r$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.
 
 The laser threshold is the standard physical example of a transcritical bifurcation. We use the textbook photon-number model; we do not know whether it is the form used in lecture 18 of the course. Let $N$ be the number of photons and $n=N_0-\alpha N$ the number of excited atoms, where $N_0$ is the pump (the number of excited atoms with no lasing) and each emitted photon removes one excited atom. Stimulated emission with gain $G$ and loss $k$ give $\dot N=GnN-kN$, so
 $$\dot N=\left(GN_0-k\right)N-\alpha GN^2. \tag{25}$$
@@ -600,7 +600,7 @@ With $r=GN_0-k$ and $a=\alpha G$, Eq. (28) is $\dot N=rN-aN^2$; the rescaling $u
 
 ![Laser threshold](figures/flows/laser_threshold.png)
 
-*Figure 37. Left: $N(t)$ for Eq. (28) with $G=2$, $k=1$, $\alpha=0.5$ (threshold $N_0^c=0.5$) and pump $N_0=0.3,\,0.5,\,0.8,\,1.5$, $N(0)=0.2$. Right: the fixed points $N^\ast$ against the pump (solid stable, dashed unstable). The test checks that $N$ settles at $0$ for $N_0=0.3$ and at $\left(GN_0-k\right)/(\alpha G)=2$ for $N_0=1.5$ to $10^{-6}$. Script: `experiments/32_rc_and_laser.py`.*
+Figure 37. Left: $N(t)$ for Eq. (28) with $G=2$, $k=1$, $\alpha=0.5$ (threshold $N_0^c=0.5$) and pump $N_0=0.3,\,0.5,\,0.8,\,1.5$, $N(0)=0.2$. Right: the fixed points $N^\ast$ against the pump (solid stable, dashed unstable). The test checks that $N$ settles at $0$ for $N_0=0.3$ and at $\left(GN_0-k\right)/(\alpha G)=2$ for $N_0=1.5$ to $10^{-6}$. Script: `experiments/32_rc_and_laser.py`.
 
 ### 5.3 Supercritical pitchfork
 
@@ -608,7 +608,7 @@ The normal form is $\dot x=rx-x^3$, which has the symmetry $x\to-x$. The fixed p
 
 ![Supercritical pitchfork](figures/flows/pitchfork_super.png)
 
-*Figure 38. Fixed points of $\dot x=rx-x^3$ against $r$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.*
+Figure 38. Fixed points of $\dot x=rx-x^3$ against $r$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.
 
 **Critical slowing down.** At $r=0$ the equation is $\dot x=-x^3$. Separate variables: $\dfrac{dx}{x^3}=-dt\Rightarrow-\dfrac{1}{2x^2}=-t+C$, so $\dfrac1{x^2}=\dfrac1{x_0^2}+2t$ and $x(t)=\dfrac{x_0}{\sqrt{1+2x_0^2t}}\sim t^{-1/2}$. The decay is algebraic and not exponential: the relaxation time $1/\left|f'\right|$ diverges as $r\to0$.
 
@@ -632,7 +632,7 @@ So for $-\tfrac14<r<0$ there are three stable coexisting states of different kin
 
 ![Hysteresis](figures/flows/pitchfork_sub_hysteresis.png)
 
-*Figure 39. Fixed points of Eq. (29) (black, solid stable and dashed unstable) with a numerical sweep: $r$ from $-0.5$ to $0.5$ (blue) and back (orange), $120$ steps each, relaxing for $t=200$ at each $r$ with a small positive kick of $10^{-4}$ in $x$ before each relaxation. The kick is positive, so the upward jump always lands on the upper branch. Every swept state lies on an analytic branch (asserted in the script). The upward jump appears near $r=0.021$ and not at $r=0$: near the bifurcation the origin is only weakly unstable, so the escape takes longer than the relaxation time we allow; this delay is a property of the sweep and not of the equation. The downward jump appears near $r=-0.256$ on a grid of step $0.0084$, consistent with $r_s=-\tfrac14$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.*
+Figure 39. Fixed points of Eq. (29) (black, solid stable and dashed unstable) with a numerical sweep: $r$ from $-0.5$ to $0.5$ (blue) and back (orange), $120$ steps each, relaxing for $t=200$ at each $r$ with a small positive kick of $10^{-4}$ in $x$ before each relaxation. The kick is positive, so the upward jump always lands on the upper branch. Every swept state lies on an analytic branch (asserted in the script). The upward jump appears near $r=0.021$ and not at $r=0$: near the bifurcation the origin is only weakly unstable, so the escape takes longer than the relaxation time we allow; this delay is a property of the sweep and not of the equation. The downward jump appears near $r=-0.256$ on a grid of step $0.0084$, consistent with $r_s=-\tfrac14$. Script: `experiments/09_potentials_and_bifurcations_1d.py`.
 
 This is local versus global stability: near the origin the linearisation $\dot\eta=r\eta$ is enough, but the large-amplitude state cannot be seen from it at all. So one parameter is enough to create, destroy and swap fixed points. For the same ideas to give chaos we need three variables.
 
@@ -685,29 +685,29 @@ For $\sigma=10$, $\beta=\tfrac83$ this gives $\rho_H=24.7368\ldots$. For $\rho<\
 
 ![Lorenz attractor](figures/flows/lorenz_3d.png)
 
-*Figure 40. The Lorenz attractor, $\sigma=10$, $\beta=\tfrac83$, $\rho=28$, $\mathbf x_0=(1,1,1)$, $t\in[0,50]$, integrated with DOP853. The view angle is fixed (elevation $25^\circ$, azimuth $-60^\circ$). Script: `experiments/11_lorenz.py`.*
+Figure 40. The Lorenz attractor, $\sigma=10$, $\beta=\tfrac83$, $\rho=28$, $\mathbf x_0=(1,1,1)$, $t\in[0,50]$, integrated with DOP853. The view angle is fixed (elevation $25^\circ$, azimuth $-60^\circ$). Script: `experiments/11_lorenz.py`.
 
 ![Lorenz projections](figures/flows/lorenz_projections.png)
 
-*Figure 41. The same trajectory projected on the $(x,y)$, $(x,z)$ and $(y,z)$ planes. Script: `experiments/11_lorenz.py`.*
+Figure 41. The same trajectory projected on the $(x,y)$, $(x,z)$ and $(y,z)$ planes. Script: `experiments/11_lorenz.py`.
 
 **Sensitive dependence.** We start two trajectories a distance $\delta_0=10^{-10}$ apart, in a random direction, from each of $24$ points on the attractor, and plot the mean of $\ln\left\|\delta\mathbf x(t)\right\|$. If the separation grows as $e^{\lambda_1t}$, the plot is a straight line with slope $\lambda_1$, until the separation saturates at the size of the attractor. We fit the part where the mean lies between $\ln10^{-8}$ and $\ln10^{-1}$. The slope is $0.902$, which is $0.4\%$ from the literature value $\lambda_1\approx0.9056$ (quoted for comparison only). The script asserts agreement within $15\%$.
 
 ![Divergence of nearby Lorenz trajectories](figures/flows/lorenz_divergence.png)
 
-*Figure 42. $\ln\left\|\delta\mathbf x(t)\right\|$ for $24$ pairs started $10^{-10}$ apart (grey), their mean (blue), and the linear fit (dashed) with slope $0.902$. The curves saturate at about $\ln$ of the attractor size. Script: `experiments/11_lorenz.py`.*
+Figure 42. $\ln\left\|\delta\mathbf x(t)\right\|$ for $24$ pairs started $10^{-10}$ apart (grey), their mean (blue), and the linear fit (dashed) with slope $0.902$. The curves saturate at about $\ln$ of the attractor size. Script: `experiments/11_lorenz.py`.
 
 **The $z$-maximum map.** Plot each successive local maximum of $z(t)$ against the previous one. The points fall on a thin curve with a sharp peak, so the flow contains an almost one-dimensional, non-invertible map of the same type as the tent map: each maximum nearly determines the next. This is the link between flows and maps that this report is built around. The maxima come from one trajectory of length $2000$ time units after discarding the first $20$, and we have not measured the slope of the map or the thickness of the curve.
 
 ![z-maximum map](figures/flows/lorenz_zmax_map.png)
 
-*Figure 43. Successive maxima $z_{n+1}$ against $z_n$ of the Lorenz system. Script: `experiments/11_lorenz.py`.*
+Figure 43. Successive maxima $z_{n+1}$ against $z_n$ of the Lorenz system. Script: `experiments/11_lorenz.py`.
 
 **Bifurcations in $\rho$.** We scan $\rho$ from $0.5$ to $200$ in $1000$ steps. For each $\rho$ we integrate Eq. (30) from $(1,1,1)$ with fourth-order Runge-Kutta ($dt=0.005$, vectorised over $\rho$), discard $t<120$ and plot the local maxima of $z(t)$ up to $t=240$. A fixed point shows no maxima (or a decaying sequence), a periodic orbit a few, and chaotic motion a band.
 
 ![Lorenz bifurcation diagram in rho](figures/flows/lorenz_rho_bifurcation.png)
 
-*Figure 44. Local maxima of $z(t)$ against $\rho$ for the Lorenz system, $\sigma=10$, $\beta=\tfrac83$. Orange: the fixed-point height $z^\ast=\rho-1$ of $C_\pm$, solid where $C_\pm$ are stable ($\rho<\rho_H=24.74$, Eq. (33)) and dashed where they are unstable. Script: `experiments/31_lorenz_rho.py`.*
+Figure 44. Local maxima of $z(t)$ against $\rho$ for the Lorenz system, $\sigma=10$, $\beta=\tfrac83$. Orange: the fixed-point height $z^\ast=\rho-1$ of $C_\pm$, solid where $C_\pm$ are stable ($\rho<\rho_H=24.74$, Eq. (33)) and dashed where they are unstable. Script: `experiments/31_lorenz_rho.py`.
 
 For $\rho<1$ the orbit goes to the origin, and for $1<\rho<\rho_H$ it can approach $C_+$ or $C_-$ (the test checks the end points: an orbit started at $(1,1,1)$ ends on $C_-$ or $C_+$ at $\rho=20$, with $z=19$ to $10^{-5}$). Maxima of $z$ nevertheless remain after $t=120$ for values of $\rho$ down to $17.67$, because the orbit either spirals slowly into $C_\pm$ or follows a long chaotic transient; we did not separate these cases. For $\rho$ above about $25$ the maxima fill bands (chaos), and several ranges show only a few thin curves, that is periodic orbits; the widest, read off the figure, lies roughly between $\rho=145$ and $\rho=165$. These $\rho$ values are read off the figure and are approximate. The coexistence of stable fixed points and chaos for $\rho$ just below $\rho_H$ is not resolved by this single-start scan.
 
@@ -718,13 +718,13 @@ We use $a=b=0.2$ and $c=5.7$ for the attractor.
 
 ![Rössler attractor](figures/flows/rossler_3d.png)
 
-*Figure 45. The Rössler attractor, $a=b=0.2$, $c=5.7$, $\mathbf x_0=(1,1,1)$, $t\in[50,500]$ (the first $50$ time units, containing the initial transient that appears in the original figure, are dropped). Script: `experiments/12_rossler.py`.*
+Figure 45. The Rössler attractor, $a=b=0.2$, $c=5.7$, $\mathbf x_0=(1,1,1)$, $t\in[50,500]$ (the first $50$ time units, containing the initial transient that appears in the original figure, are dropped). Script: `experiments/12_rossler.py`.
 
 **Bifurcation diagram in $c$.** The original script was not a bifurcation diagram: the loop over $c$ overwrote the solution on each pass and only the last one was drawn. We integrate for each $c$ from $\mathbf x_0=(1,1,1)$ to $t=500$, discard $t<200$, and plot the local maxima of $x(t)$ against $c$. A single-loop periodic orbit shows one value, and period doubling shows as splitting.
 
 ![Rössler bifurcation diagram](figures/flows/rossler_bifurcation.png)
 
-*Figure 46. Local maxima of $x(t)$ against $c$, $1000$ values of $c\in[1,8]$, $a=b=0.2$. The dotted line marks $c=5.7$. Reading the figure: one value of the maximum for small $c$ (a limit cycle), a first splitting at about $c\approx2.8$, a second near $c\approx3.8$, chaotic bands from about $c\approx4.2$, and periodic windows near $c\approx5.2$ to $5.5$, near $c\approx6.7$ and above $c\approx7.8$. The marked value $c=5.7$ lies in a chaotic band. The $c$ values are read off the figure and are approximate. Script: `experiments/12_rossler.py`.*
+Figure 46. Local maxima of $x(t)$ against $c$, $1000$ values of $c\in[1,8]$, $a=b=0.2$. The dotted line marks $c=5.7$. Reading the figure: one value of the maximum for small $c$ (a limit cycle), a first splitting at about $c\approx2.8$, a second near $c\approx3.8$, chaotic bands from about $c\approx4.2$, and periodic windows near $c\approx5.2$ to $5.5$, near $c\approx6.7$ and above $c\approx7.8$. The marked value $c=5.7$ lies in a chaotic band. The $c$ values are read off the figure and are approximate. Script: `experiments/12_rossler.py`.
 
 ### 6.3 Lyapunov spectra and dimension
 
@@ -737,7 +737,7 @@ For a flow in $N$ dimensions there are $N$ Lyapunov exponents. We compute them w
 
 ![Lyapunov spectra](figures/flows/lyapunov_spectrum_table.png)
 
-*Figure 47. The same table as a figure. Script: `experiments/13_lyapunov_flows.py`.*
+Figure 47. The same table as a figure. Script: `experiments/13_lyapunov_flows.py`.
 
 For the Lorenz system the sum of the exponents must equal the divergence, $-(\sigma+1+\beta)=-13.666667$. We find $-13.666667$ (the two agree to $5\times10^{-9}$, asserted to $10^{-3}$ in the script). The exponent $\lambda_2\approx0$ is expected for a flow (the direction along the trajectory neither grows nor shrinks). Our $\lambda_1$ is $0.4\%$ above the literature value for Lorenz and $7.6\%$ above it for Rössler. We do not know the source of the larger Rössler discrepancy: it may be the finite averaging time, the single starting point, or the literature value having been computed with different parameters or a different method. We report both numbers and do not adjust ours.
 
@@ -760,15 +760,15 @@ We compute both exponents by QR iteration of the Jacobian along an orbit of $10^
 
 ![Hénon attractor](figures/maps2d/henon_attractor.png)
 
-*Figure 48. The Hénon attractor, $a=1.4$, $b=0.3$, $4\times10^5$ points after $1000$ discarded. Script: `experiments/21_henon.py`.*
+Figure 48. The Hénon attractor, $a=1.4$, $b=0.3$, $4\times10^5$ points after $1000$ discarded. Script: `experiments/21_henon.py`.
 
 ![Zooms on the Hénon attractor](figures/maps2d/henon_zooms.png)
 
-*Figure 49. Successive zooms on the Hénon attractor; the thin lines remain as the scale is reduced, as in a Cantor-set cross section. Script: `experiments/21_henon.py`.*
+Figure 49. Successive zooms on the Hénon attractor; the thin lines remain as the scale is reduced, as in a Cantor-set cross section. Script: `experiments/21_henon.py`.
 
 ![Hénon bifurcation diagram](figures/maps2d/henon_bifurcation.png)
 
-*Figure 50. The $x$ values of the Hénon attractor against $a\in[1,1.5]$ at $b=0.3$, $4000$ values of $a$, $1000$ transient and $300$ plotted iterates. Orbits that escape to infinity are not drawn. Script: `experiments/21_henon.py`.*
+Figure 50. The $x$ values of the Hénon attractor against $a\in[1,1.5]$ at $b=0.3$, $4000$ values of $a$, $1000$ transient and $300$ plotted iterates. Orbits that escape to infinity are not drawn. Script: `experiments/21_henon.py`.
 
 ### 7.2 Arnold's cat map
 
@@ -779,13 +779,13 @@ On an $N\times N$ grid of pixels, $(x,y)\to(2x+y,\ x+y)\bmod N$ is a bijection (
 
 ![Cat map scrambling](figures/maps2d/cat_scramble_sequence.png)
 
-*Figure 51. A synthetic $101\times101$ pattern (a ring and a cross, generated in code) under the cat map, shown at $n=0,1,2,3,5,10$, half the period, and the full period $\Pi(101)=25$, when the original pattern returns exactly (asserted). Script: `experiments/22_cat_map.py`.*
+Figure 51. A synthetic $101\times101$ pattern (a ring and a cross, generated in code) under the cat map, shown at $n=0,1,2,3,5,10$, half the period, and the full period $\Pi(101)=25$, when the original pattern returns exactly (asserted). Script: `experiments/22_cat_map.py`.
 
 For $N=2,\dots,200$ we find $\Pi(N)\le3N$ in every case (asserted), and the maximum of $\Pi(N)/N$ over this range is $3.00$. We computed $\Pi(N)$ as the smallest $\Pi$ with $A^{\Pi}\equiv I\pmod N$. For $N=7,12,101$ this agrees with the return time of the pixel permutation (`tests/test_maps2d.py`).
 
 ![Cat map period](figures/maps2d/cat_period_vs_N.png)
 
-*Figure 52. The period $\Pi(N)$ of the cat map on an $N\times N$ grid, and the line $3N$. Script: `experiments/22_cat_map.py`.*
+Figure 52. The period $\Pi(N)$ of the cat map on an $N\times N$ grid, and the line $3N$. Script: `experiments/22_cat_map.py`.
 
 So an invertible map can be chaotic at $N=2$, with the same stretching and folding.
 
@@ -801,7 +801,7 @@ Like the logistic map it maps $[0,1]$ into itself, has a single maximum at $x=\t
 
 ![Sine map bifurcation diagram](figures/bifurcation/sine_map_diagram.png)
 
-*Figure 53. Bifurcation diagram of Eq. (37): $4000$ values of $r\in[0,1]$, $2000$ transient iterations discarded, $500$ plotted. The cascade of period doublings and the periodic windows have the same shape as in Figure 16. Script: `experiments/14_universality_sine_map.py`.*
+Figure 53. Bifurcation diagram of Eq. (37): $4000$ values of $r\in[0,1]$, $2000$ transient iterations discarded, $500$ plotted. The cascade of period doublings and the periodic windows have the same shape as in Figure 16. Script: `experiments/14_universality_sine_map.py`.
 
 We repeat the calculation of Section 3.5 for this map. The super-stable parameters $R_n$ solve $F_r^{2^n}\left(\tfrac12\right)=\tfrac12$. For $n=0$ the condition is $r\sin\tfrac\pi2=r=\tfrac12$, so $R_0=0.5$ exactly. For $n\ge1$ we find the roots numerically, as before, and take $\delta_n=\dfrac{R_n-R_{n-1}}{R_{n+1}-R_n}$.
 
@@ -822,7 +822,7 @@ For the second constant we use the width of the prongs. At $R_n$ the point of th
 
 ![Universality comparison](figures/bifurcation/universality_comparison.png)
 
-*Figure 54. Left: $\delta_n$ for the logistic and sine maps against $n$; the dotted line is the literature value $4.669201609$. Right: $\alpha_n=d_n/d_{n+1}$ for both maps; the dotted line is the literature value $-2.502907875$. Both sequences end at the same limits for the two maps although the formulas are different. Script: `experiments/14_universality_sine_map.py`.*
+Figure 54. Left: $\delta_n$ for the logistic and sine maps against $n$; the dotted line is the literature value $4.669201609$. Right: $\alpha_n=d_n/d_{n+1}$ for both maps; the dotted line is the literature value $-2.502907875$. Both sequences end at the same limits for the two maps although the formulas are different. Script: `experiments/14_universality_sine_map.py`.
 
 At $n=8$ we find $\delta_8=4.669199$ (logistic) and $4.669191$ (sine), and $\alpha_7=-2.50291$ for both. The literature values are $\delta=4.669201609\ldots$ and $\alpha=-2.502907875\ldots$ (quoted for comparison). The numbers agree for both constants although the two maps have different formulas.
 
@@ -852,7 +852,7 @@ The angle doubles at every step, which is the doubling map of Section 2.2 and ex
 
 ![Exact versus float orbit at r = 4](figures/maps/logistic_r4_exact_vs_float.png)
 
-*Figure 55. Deviation of the float64 and of the $220$-digit iteration from the closed form Eq. (39) at $r=4$, with the line $2^{n-53}$ (dashed). The float64 deviation grows like $2^n$ and reaches order one at $n\approx55$; the high-precision iteration stays far below. This is the collapse of Section 2.3 seen from the logistic side. Script: `experiments/16_conjugacy_exact_r4.py`.*
+Figure 55. Deviation of the float64 and of the $220$-digit iteration from the closed form Eq. (39) at $r=4$, with the line $2^{n-53}$ (dashed). The float64 deviation grows like $2^n$ and reaches order one at $n\approx55$; the high-precision iteration stays far below. This is the collapse of Section 2.3 seen from the logistic side. Script: `experiments/16_conjugacy_exact_r4.py`.
 
 **Conjugacy with the tent map.** Let $h(y)=\sin^2\left(\tfrac\pi2y\right)$, which maps $[0,1]$ onto $[0,1]$.
 
@@ -864,7 +864,7 @@ Hence $h\circ T=F_4\circ h$: the tent map with $\mu=2$ and the logistic map with
 
 ![Conjugacy between tent and logistic maps](figures/maps/conjugacy_tent_logistic.png)
 
-*Figure 56. Left: the conjugacy $h(y)=\sin^2(\pi y/2)$. Right: $40$ steps of a logistic orbit at $r=4$ (open circles) and of $h(y_n)$ with $y_n$ the tent-map orbit (dots) from corresponding starting points; the two coincide. Script: `experiments/16_conjugacy_exact_r4.py`.*
+Figure 56. Left: the conjugacy $h(y)=\sin^2(\pi y/2)$. Right: $40$ steps of a logistic orbit at $r=4$ (open circles) and of $h(y_n)$ with $y_n$ the tent-map orbit (dots) from corresponding starting points; the two coincide. Script: `experiments/16_conjugacy_exact_r4.py`.
 
 **The invariant density.** The tent map at $\mu=2$ has the uniform density $\rho_y=1$ on $[0,1]$ (quoted, and the histogram at $\mu=1.99$ in Figure 27 is nearly flat). Under $x=h(y)$ the density transforms with the Jacobian, $\rho_x=\rho_y\left|\dfrac{dy}{dx}\right|$. Now $\dfrac{dx}{dy}=\pi\sin\tfrac{\pi y}2\cos\tfrac{\pi y}2=\pi\sqrt{x(1-x)}$, since $\sin^2\tfrac{\pi y}2=x$ and $\cos^2\tfrac{\pi y}2=1-x$. Therefore
 $$\rho(x)=\frac{1}{\pi\sqrt{x(1-x)}},$$
@@ -882,17 +882,17 @@ What happens to the logistic map when $r>4$. Then $F_r\left(\tfrac12\right)=\tfr
 
 ![Iterates for r = 4.5](figures/maps/escape_iterates_r4p5.png)
 
-*Figure 57. The iterates $F^n(x)$ for $n=1,2,3$ at $r=4.5$ with the line $y=1$ (dotted): the humps rise above $1$, which is where orbits leave the interval. This is the graph of iterates beyond $r=4$ mentioned in the notes. Script: `experiments/28_escape_cantor.py`.*
+Figure 57. The iterates $F^n(x)$ for $n=1,2,3$ at $r=4.5$ with the line $y=1$ (dotted): the humps rise above $1$, which is where orbits leave the interval. This is the graph of iterates beyond $r=4$ mentioned in the notes. Script: `experiments/28_escape_cantor.py`.
 
 ![Cantor construction](figures/maps/cantor_levels.png)
 
-*Figure 58. The points of $[0,1]$ that stay in $[0,1]$ for $k=0,\dots,5$ steps at $r=4.5$ (exact intervals). Script: `experiments/28_escape_cantor.py`.*
+Figure 58. The points of $[0,1]$ that stay in $[0,1]$ for $k=0,\dots,5$ steps at $r=4.5$ (exact intervals). Script: `experiments/28_escape_cantor.py`.
 
 **Survival fraction.** We take $4\times10^6$ equally spaced starting points in $[0,1]$ and record the fraction still inside after $n$ steps, for $n\le18$.
 
 ![Survival fraction](figures/maps/survival_fraction.png)
 
-*Figure 59. Fraction of starting points still in $[0,1]$ after $n$ steps for $r=4.1,\,4.5,\,5$ (log scale). The lines are least-squares fits of $\ln(\text{fraction})$ against $n$, over the steps for which at least $200$ grid points survive. Script: `experiments/28_escape_cantor.py`.*
+Figure 59. Fraction of starting points still in $[0,1]$ after $n$ steps for $r=4.1,\,4.5,\,5$ (log scale). The lines are least-squares fits of $\ln(\text{fraction})$ against $n$, over the steps for which at least $200$ grid points survive. Script: `experiments/28_escape_cantor.py`.
 
 The decay is exponential: the fitted rates are $0.1355$, $0.3615$ and $0.5635$ per step for $r=4.1$, $4.5$ and $5$, with $R^2=1.00000$, $0.99999$ and $0.99967$ (the script asserts $R^2>0.99$). The rate grows with $r$, as the gap grows. We estimate the box-counting dimension of the survivors from the exact level-$18$ intervals with boxes of width $2^{-2}$ to $2^{-8}$: $0.832$, $0.642$ and $0.519$ for $r=4.1$, $4.5$, $5$. These are approximate (finite range of scales, finite level) and they decrease as $r$ increases and the set thins out.
 
@@ -925,15 +925,15 @@ We test this prediction in three ways. We start the two maps at $x_0=0.3$, $y_0=
 
 ![Synchronisation time series](figures/coupled/sync_timeseries.png)
 
-*Figure 60. $\left|x_n-y_n\right|$ for two coupled logistic maps at $r=4$ for $\epsilon=0.1,0.3,0.5,0.8$ (the plot floor is $10^{-17}$). For $\epsilon=0.3$ and $0.5$ the difference decays to the rounding level, for $\epsilon=0.1$ and $0.8$ it does not. Script: `experiments/17_two_coupled_maps.py`.*
+Figure 60. $\left|x_n-y_n\right|$ for two coupled logistic maps at $r=4$ for $\epsilon=0.1,0.3,0.5,0.8$ (the plot floor is $10^{-17}$). For $\epsilon=0.3$ and $0.5$ the difference decays to the rounding level, for $\epsilon=0.1$ and $0.8$ it does not. Script: `experiments/17_two_coupled_maps.py`.
 
 ![Transverse Lyapunov exponent](figures/coupled/transverse_lyapunov.png)
 
-*Figure 61. The transverse exponent $\lambda_\perp(\epsilon)$ of Eq. (42) (line) and the second exponent from the QR method on the $2\times2$ Jacobian (dots, $40{,}000$ steps at about $50$ values of $\epsilon$). The dotted vertical lines are $\epsilon=\tfrac14$ and $\tfrac34$, where $\lambda_\perp=0$. Script: `experiments/17_two_coupled_maps.py`.*
+Figure 61. The transverse exponent $\lambda_\perp(\epsilon)$ of Eq. (42) (line) and the second exponent from the QR method on the $2\times2$ Jacobian (dots, $40{,}000$ steps at about $50$ values of $\epsilon$). The dotted vertical lines are $\epsilon=\tfrac14$ and $\tfrac34$, where $\lambda_\perp=0$. Script: `experiments/17_two_coupled_maps.py`.
 
 ![Synchronisation against coupling](figures/coupled/sync_vs_epsilon.png)
 
-*Figure 62. The mean separation $\langle\left|x-y\right|\rangle$ against $\epsilon$ at $r=4$ (400 values). It drops to the rounding level for $\epsilon$ between the dotted lines $\tfrac14$ and $\tfrac34$. Script: `experiments/17_two_coupled_maps.py`.*
+Figure 62. The mean separation $\langle\left|x-y\right|\rangle$ against $\epsilon$ at $r=4$ (400 values). It drops to the rounding level for $\epsilon$ between the dotted lines $\tfrac14$ and $\tfrac34$. Script: `experiments/17_two_coupled_maps.py`.
 
 The numerical synchronisation window on the grid of $400$ values is $0.251\le\epsilon\le0.749$, against the predicted open interval $(0.25,0.75)$; there is no value of $\epsilon$ on the grid where the numerics and the prediction disagree. We counted a pair as synchronised when the mean separation fell below $10^{-8}$. We have not studied the riddling and bubbling that can occur near the edge of the window.
 
@@ -964,11 +964,11 @@ For a large ring the smallest $k=2\pi/N$ has $1-\cos k\approx k^2/2$, which for 
 
 ![Space-time diagrams of the ring](figures/coupled/cml_spacetime_grid.png)
 
-*Figure 63. Space-time diagrams of the ring Eq. (43) with $N=128$, random start (seed 1), $r=3.8$ (top) and $r=4$ (bottom), $\epsilon=0.05,0.2,0.4,0.6$ (left to right). Site $i$ runs horizontally, time $n$ downwards (100 steps after 3000 discarded), grey scale is $x$ from $0$ (white) to $1$ (black). At $r=3.8$ the lattice becomes more regular with larger $\epsilon$ and for $\epsilon=0.6$ shows an alternating pattern from site to site; at $r=4$ irregular domains remain for all four values. We did not analyse these patterns further. Script: `experiments/18_coupled_map_lattice.py`.*
+Figure 63. Space-time diagrams of the ring Eq. (43) with $N=128$, random start (seed 1), $r=3.8$ (top) and $r=4$ (bottom), $\epsilon=0.05,0.2,0.4,0.6$ (left to right). Site $i$ runs horizontally, time $n$ downwards (100 steps after 3000 discarded), grey scale is $x$ from $0$ (white) to $1$ (black). At $r=3.8$ the lattice becomes more regular with larger $\epsilon$ and for $\epsilon=0.6$ shows an alternating pattern from site to site; at $r=4$ irregular domains remain for all four values. We did not analyse these patterns further. Script: `experiments/18_coupled_map_lattice.py`.
 
 ![Synchronisation measure against coupling](figures/coupled/cml_sigma_vs_eps.png)
 
-*Figure 64. $\sigma^2$ against $\epsilon$ for the global and the ring lattice at $r=3.8$ and $r=4$, $N=128$, $101$ values of $\epsilon$ (values below $10^{-34}$ are plotted at that floor). The dotted line is $\epsilon=\tfrac12$. Script: `experiments/18_coupled_map_lattice.py`.*
+Figure 64. $\sigma^2$ against $\epsilon$ for the global and the ring lattice at $r=3.8$ and $r=4$, $N=128$, $101$ values of $\epsilon$ (values below $10^{-34}$ are plotted at that floor). The dotted line is $\epsilon=\tfrac12$. Script: `experiments/18_coupled_map_lattice.py`.
 
 The simulations agree with the predictions. For global coupling at $r=4$ we find $\sigma^2\ge1.8\times10^{-3}$ for all $\epsilon<0.45$ on the grid, and $\sigma^2\le1.6\times10^{-32}$ (synchronised to rounding level) for all $\epsilon>0.55$. For the ring at $r=4$, $\sigma^2$ stays at or above $0.043$ for every $\epsilon>0$ on the grid. The two thresholds in the script are asserted. This chapter gave a quantitative synchronisation criterion in terms of $\lambda$; the next uses the multiplier $f'$ in the opposite direction, to stabilise an unstable orbit.
 
@@ -993,11 +993,11 @@ All $1000$ orbits are captured within $5000$ steps. The capture time (the first 
 
 ![OGY control time series](figures/control/ogy_timeseries.png)
 
-*Figure 65. OGY control of the logistic map, $r_0=3.9$, $\eta=0.02$, $\delta r_{\max}=0.1$, for a start with the median capture time. Top: $x_n$ (the dotted line is $x^\ast$, the dashed vertical line marks capture). Bottom: the parameter change $\delta r_n$, zero until the orbit enters the window. Script: `experiments/19_control_ogy.py`.*
+Figure 65. OGY control of the logistic map, $r_0=3.9$, $\eta=0.02$, $\delta r_{\max}=0.1$, for a start with the median capture time. Top: $x_n$ (the dotted line is $x^\ast$, the dashed vertical line marks capture). Bottom: the parameter change $\delta r_n$, zero until the orbit enters the window. Script: `experiments/19_control_ogy.py`.
 
 ![OGY capture times](figures/control/ogy_capture_time_hist.png)
 
-*Figure 66. Left: histogram of the capture times of the $1000$ orbits. Right: mean capture time against $\eta$ (log-log) with the line $\propto1/\eta$ (dotted). Script: `experiments/19_control_ogy.py`.*
+Figure 66. Left: histogram of the capture times of the $1000$ orbits. Right: mean capture time against $\eta$ (log-log) with the line $\propto1/\eta$ (dotted). Script: `experiments/19_control_ogy.py`.
 
 **Scaling with the window.** The probability per step that the chaotic orbit enters a window of width $2\eta$ around $x^\ast$ is proportional to $\eta$, so the mean waiting time is expected to be proportional to $1/\eta$ (a heuristic argument). Numerically the mean capture time is $149.6$ for $\eta=0.01$ and $75.3$ for $\eta=0.02$, a ratio $1.99$. For $\eta=0.04$ the mean is $70.9$, no better than at $\eta=0.02$: once the window is wider than the range in which the clipped control can correct the error, widening it does not help. We state this as an observation; we did not study it further.
 
@@ -1017,11 +1017,11 @@ For $C<\tfrac34$ the cap is hit again at every step, and near $x=C$ the map is f
 
 ![Threshold control bifurcation diagram](figures/control/threshold_bifurcation.png)
 
-*Figure 67. Long-time values of $x$ against the threshold $C$ at $r=4$ ($1500$ values of $C$, $1000$ iterates discarded, $200$ plotted, $x_0=0.3$). The orange line is the fixed point $x=C$ for $C<\tfrac34$ (dotted vertical line). Just above $\tfrac34$ the orbit takes two values; it spreads out over a wide range of $x$ for $C$ above about $0.9$. Script: `experiments/20_control_threshold.py`.*
+Figure 67. Long-time values of $x$ against the threshold $C$ at $r=4$ ($1500$ values of $C$, $1000$ iterates discarded, $200$ plotted, $x_0=0.3$). The orange line is the fixed point $x=C$ for $C<\tfrac34$ (dotted vertical line). Just above $\tfrac34$ the orbit takes two values; it spreads out over a wide range of $x$ for $C$ above about $0.9$. Script: `experiments/20_control_threshold.py`.
 
 ![Threshold control time series](figures/control/threshold_timeseries.png)
 
-*Figure 68. Orbits of Eq. (47) with $x_0=0.3$ for $C=0.7$ (fixed point at $0.7$), $C=0.85$ and $C=1$ (no cap, the chaotic logistic map). Script: `experiments/20_control_threshold.py`.*
+Figure 68. Orbits of Eq. (47) with $x_0=0.3$ for $C=0.7$ (fixed point at $0.7$), $C=0.85$ and $C=1$ (no cap, the chaotic logistic map). Script: `experiments/20_control_threshold.py`.
 
 We did not prove that every orbit reaches the fixed point for $C<\tfrac34$, only checked it on the grid above for one starting point. The diagram also shows that control by a cap works only for $C<\tfrac34$ and, in the range just above it, replaces chaos by a period-2 orbit. The optional delayed-feedback scheme of the plan is not implemented.
 
@@ -1056,7 +1056,7 @@ We compute the escape time of $z_0=0$ under $z\to z^2+c$ for every $c$ on a $160
 
 ![Mandelbrot set and bifurcation diagram](figures/complex/mandelbrot_with_bifurcation.png)
 
-*Figure 69. Top: escape time (log scale, black is inside the set) of $z\to z^2+c$ for $c$ near the real axis. Bottom: attractor of the logistic map in the coordinates $z=r(\tfrac12-x)$ against $c=\tfrac r2-\tfrac{r^2}{4}$, $r\in[1,4]$, $12{,}000$ values, $3000$ transient and $400$ plotted iterations. The vertical dotted lines mark the five values of the table. The cardioid of the Mandelbrot set ends at $c=\tfrac14$, where the single fixed-point branch begins; the period-2 disc spans $-\tfrac54<c<-\tfrac34$, the range of the period-2 branch; and the small copy of the set on the real axis near $c=-\tfrac74$ lies at the period-3 window. Script: `experiments/29_mandelbrot_connection.py`.*
+Figure 69. Top: escape time (log scale, black is inside the set) of $z\to z^2+c$ for $c$ near the real axis. Bottom: attractor of the logistic map in the coordinates $z=r(\tfrac12-x)$ against $c=\tfrac r2-\tfrac{r^2}{4}$, $r\in[1,4]$, $12{,}000$ values, $3000$ transient and $400$ plotted iterations. The vertical dotted lines mark the five values of the table. The cardioid of the Mandelbrot set ends at $c=\tfrac14$, where the single fixed-point branch begins; the period-2 disc spans $-\tfrac54<c<-\tfrac34$, the range of the period-2 branch; and the small copy of the set on the real axis near $c=-\tfrac74$ lies at the period-3 window. Script: `experiments/29_mandelbrot_connection.py`.
 
 So the period-doubling bulbs along the real axis of the Mandelbrot set are the period-doubling cascade of Section 3.3, read in different coordinates.
 
@@ -1070,7 +1070,7 @@ The map preserves area at every point, so there are no attractors, and the two L
 
 ![Phase portraits of the standard map](figures/maps2d/standard_map_portraits.png)
 
-*Figure 70. Phase portraits of Eq. (46), $K=0.5,\,0.9716,\,1.5,\,2.5,\,6$ (left to right). Each panel shows $400$ orbits of $1000$ iterations started on a $20\times20$ grid of $(\theta,p)$. For $K=0.5$ the orbits lie on smooth invariant curves with a chain of islands; for larger $K$ a chaotic sea (scattered points) grows and the islands shrink, and at $K=6$ almost all of the square is chaotic. Script: `experiments/23_standard_map.py`.*
+Figure 70. Phase portraits of Eq. (46), $K=0.5,\,0.9716,\,1.5,\,2.5,\,6$ (left to right). Each panel shows $400$ orbits of $1000$ iterations started on a $20\times20$ grid of $(\theta,p)$. For $K=0.5$ the orbits lie on smooth invariant curves with a chain of islands; for larger $K$ a chaotic sea (scattered points) grows and the islands shrink, and at $K=6$ almost all of the square is chaotic. Script: `experiments/23_standard_map.py`.
 
 **The last invariant curve.** For small $K$ most orbits lie on invariant curves that confine $p$ (this is the content of the KAM theorem, which we state qualitatively and do not prove). The last such curve to break is the one with the golden-mean rotation number, and its critical value is quoted in the literature as $K_c\approx0.9716$. We test this: we start an orbit at $\theta=0$, $p=2\pi\cdot\tfrac{\sqrt5-1}2$ and record the largest $\left|p-p_0\right|$. While the curve exists the orbit stays confined (the largest excursion stays below about $2$ for $K\le0.99$ in our runs), and after it breaks the orbit eventually leaves. The smallest $K$ on a grid of step $0.0005$ at which the excursion exceeds $3$ is $0.9925$ for $2\times10^5$ iterations and $0.9815$ for $2\times10^6$. This is an upper-bound estimate that decreases towards the literature value as the run is lengthened (a broken curve leaks slowly), consistent with $K_c=0.9716$, but we have not made it converge; we do not claim to have measured $K_c$.
 
@@ -1078,7 +1078,7 @@ The map preserves area at every point, so there are no attractors, and the two L
 
 ![Lyapunov exponent of the standard map](figures/maps2d/standard_map_lyapunov.png)
 
-*Figure 71. Mean largest Lyapunov exponent of the standard map against $K$ (average over $6$ random starts, which mixes regular and chaotic orbits for small $K$), and the large-$K$ approximation $\ln(K/2)$ (dashed). Script: `experiments/23_standard_map.py`.*
+Figure 71. Mean largest Lyapunov exponent of the standard map against $K$ (average over $6$ random starts, which mixes regular and chaotic orbits for small $K$), and the large-$K$ approximation $\ln(K/2)$ (dashed). Script: `experiments/23_standard_map.py`.
 
 For large $K$ the exponent approaches $\ln(K/2)$, an approximate result that we do not derive: at $K=6$ we find $\lambda_1=1.13$ against $\ln3=1.10$, and at $K=10$, $1.618$ against $\ln5=1.609$.
 
@@ -1088,19 +1088,19 @@ For large $K$ the exponent approaches $\ln(K/2)$, an approximate result that we 
 
 ![Hopf portraits](figures/flows/hopf_portraits.png)
 
-*Figure 72. Phase portraits of the Hopf normal form with $\omega=1$ for $\mu=-0.5,\,0,\,0.5$; ten starting points each. For $\mu=0.5$ the dashed circle is $r=\sqrt\mu$. Script: `experiments/25_hopf_van_der_pol.py`.*
+Figure 72. Phase portraits of the Hopf normal form with $\omega=1$ for $\mu=-0.5,\,0,\,0.5$; ten starting points each. For $\mu=0.5$ the dashed circle is $r=\sqrt\mu$. Script: `experiments/25_hopf_van_der_pol.py`.
 
 **Van der Pol oscillator.** $\ddot x-\mu\left(1-x^2\right)\dot x+x=0$ has negative damping for $\left|x\right|<1$ and positive damping for $\left|x\right|>1$. For small $\mu$ the limit cycle is nearly a circle of amplitude $2$ (quoted); at $\mu=0.1$ we find a maximum $\left|x\right|$ of $2.0001$, $0.01\%$ from $2$ (the script asserts $2\%$).
 
 ![Van der Pol limit cycle](figures/flows/vdp_limit_cycle.png)
 
-*Figure 73. Van der Pol oscillator at $\mu=0.1$: orbits started inside and outside approach the same limit cycle (black, late-time orbit). Script: `experiments/25_hopf_van_der_pol.py`.*
+Figure 73. Van der Pol oscillator at $\mu=0.1$: orbits started inside and outside approach the same limit cycle (black, late-time orbit). Script: `experiments/25_hopf_van_der_pol.py`.
 
 For large $\mu$ the motion consists of slow drifts and fast jumps (relaxation oscillations), and the period is quoted as $T\approx(3-2\ln2)\,\mu$ at leading order.
 
 ![Van der Pol relaxation oscillations](figures/flows/vdp_relaxation.png)
 
-*Figure 74. Van der Pol oscillator at $\mu=10$: $x(t)$ (left) and the phase plane (right). Script: `experiments/25_hopf_van_der_pol.py`.*
+Figure 74. Van der Pol oscillator at $\mu=10$: $x(t)$ (left) and the phase plane (right). Script: `experiments/25_hopf_van_der_pol.py`.
 
 We measured the period from the upward zero crossings. A check of agreement within $10\%$ at $\mu=10$ **fails**: we find $T=19.08$ against $(3-2\ln2)\mu=16.14$, which is $18.2\%$ above. The discrepancy decreases as $\mu$ grows: $7.5\%$ at $\mu=20$, $3.0\%$ at $\mu=40$ and $1.2\%$ at $\mu=80$, so the formula is the correct large-$\mu$ limit and $\mu=10$ is not yet large enough. We do not know the form of the correction. The test asserts this convergence (`tests/test_planar_hamiltonian.py`).
 
@@ -1126,17 +1126,17 @@ We fix $\delta=0.3$, $\omega=1.2$ and scan $\gamma\in[0.2,0.6]$ over $400$ value
 
 ![Duffing bifurcation diagram](figures/flows/duffing_bifurcation.png)
 
-*Figure 75. Stroboscopic values of $x$ against $\gamma$ for Eq. (47), $\delta=0.3$, $\omega=1.2$, $x_0=1$, $\dot x_0=0$. Reading the figure: one value (period-one response) for small $\gamma$, a period doubling at about $\gamma\approx0.265$ and another at about $0.287$, bands of many values from about $\gamma\approx0.30$, periodic windows at about $0.343$ to $0.378$ and $0.505$ to $0.54$. These $\gamma$ values are read off the figure and are approximate. Script: `experiments/24_duffing.py`.*
+Figure 75. Stroboscopic values of $x$ against $\gamma$ for Eq. (47), $\delta=0.3$, $\omega=1.2$, $x_0=1$, $\dot x_0=0$. Reading the figure: one value (period-one response) for small $\gamma$, a period doubling at about $\gamma\approx0.265$ and another at about $0.287$, bands of many values from about $\gamma\approx0.30$, periodic windows at about $0.343$ to $0.378$ and $0.505$ to $0.54$. These $\gamma$ values are read off the figure and are approximate. Script: `experiments/24_duffing.py`.
 
 We flag a value of $\gamma$ as aperiodic if its $200$ stroboscopic samples take more than $16$ distinct values (rounded to $10^{-5}$). This flags $251$ of the $400$ values and the widest flagged range is $0.411\le\gamma\le0.477$. The criterion cannot tell chaos from a very long transient, and we have not computed a Lyapunov exponent for this system. We take the stroboscopic section at the centre of the widest range, $\gamma=0.4436$.
 
 ![Duffing trajectories](figures/flows/duffing_trajectory.png)
 
-*Figure 76. $x(t)$ for $\gamma=0$ (damped, the orbit settles in one well) and $\gamma=0.4436$ (driven, irregular motion between the wells), $x_0=0.1$, $\dot x_0=0.5$. Script: `experiments/24_duffing.py`.*
+Figure 76. $x(t)$ for $\gamma=0$ (damped, the orbit settles in one well) and $\gamma=0.4436$ (driven, irregular motion between the wells), $x_0=0.1$, $\dot x_0=0.5$. Script: `experiments/24_duffing.py`.
 
 ![Stroboscopic Poincaré section](figures/flows/duffing_poincare.png)
 
-*Figure 77. Stroboscopic Poincaré section of Eq. (47) at $\gamma=0.4436$: $8000$ points $(x,\dot x)$ at the times $t=2\pi k/\omega$. The points lie on a folded set made of several close, nearly parallel strands. A folded set with this layered structure is what a strange attractor looks like; we did not measure its dimension. Script: `experiments/24_duffing.py`.*
+Figure 77. Stroboscopic Poincaré section of Eq. (47) at $\gamma=0.4436$: $8000$ points $(x,\dot x)$ at the times $t=2\pi k/\omega$. The points lie on a folded set made of several close, nearly parallel strands. A folded set with this layered structure is what a strange attractor looks like; we did not measure its dimension. Script: `experiments/24_duffing.py`.
 
 The same ingredients showed up in four settings: stretching and folding with $\lambda>0$, area preservation without attractors, the Hopf mechanism for oscillation, and chaos in a driven system that is three-dimensional in disguise.
 
@@ -1152,31 +1152,31 @@ We record only $x(t)$ of the Lorenz system ($\sigma=10$, $\beta=\tfrac83$, $\rho
 
 ![Autocorrelation and spectrum](figures/data/autocorr_spectrum.png)
 
-*Figure 78. Left: autocorrelation of $x(t)$ for Lorenz (blue, decays to near zero within about $2$ time units) and for the periodic Rössler signal (orange, oscillates). Right: power spectra (periodogram with a Hann window); the Lorenz spectrum is broadband and the Rössler spectrum consists of lines at a fundamental and its harmonics. Script: `experiments/26_time_series_analysis.py`.*
+Figure 78. Left: autocorrelation of $x(t)$ for Lorenz (blue, decays to near zero within about $2$ time units) and for the periodic Rössler signal (orange, oscillates). Right: power spectra (periodogram with a Hann window); the Lorenz spectrum is broadband and the Rössler spectrum consists of lines at a fundamental and its harmonics. Script: `experiments/26_time_series_analysis.py`.
 
 **Delay embedding.** From the scalar series we build vectors $\mathbf y_i=\left(x_i,\,x_{i+\tau},\,x_{i+2\tau}\right)$ (delay coordinates; the theorem that justifies this is Takens' theorem, which we quote without proof). The delay $\tau$ is chosen at the first minimum of the average mutual information $I(\tau)=\sum p_{ab}\ln\dfrac{p_{ab}}{p_ap_b}$ between $x_i$ and $x_{i+\tau}$, estimated from a $32\times32$ histogram (Fraser and Swinney, *Phys. Rev. A* **33**, 1134 (1986)). We smooth $I(\tau)$ over $5$ lags before looking for the minimum, because histogram noise creates small spurious minima. For Lorenz we find $\tau=17$ samples ($0.17$ time units).
 
 ![Delay reconstruction](figures/data/lorenz_embedding.png)
 
-*Figure 79. Left: the true Lorenz attractor $(x,y,z)$. Right: the attractor reconstructed from $x(t)$ alone with delays $\tau=0.17$ and $2\tau$ (first $6000$ samples of each). The reconstruction has the same two-lobed structure. Script: `experiments/26_time_series_analysis.py`.*
+Figure 79. Left: the true Lorenz attractor $(x,y,z)$. Right: the attractor reconstructed from $x(t)$ alone with delays $\tau=0.17$ and $2\tau$ (first $6000$ samples of each). The reconstruction has the same two-lobed structure. Script: `experiments/26_time_series_analysis.py`.
 
 **Embedding dimension.** The false-nearest-neighbour method (Kennel, Brown and Abarbanel, *Phys. Rev. A* **45**, 3403 (1992)) increases the dimension $d$ until the nearest neighbours of a point no longer separate when a coordinate is added. A neighbour is false if the extra coordinate separates the pair by more than $15$ times their distance, or if their distance in dimension $d+1$ exceeds $2$ times the data scale (the standard deviation of $x$). We use $5000$ reference points and skip neighbours within $\tau$ samples in time.
 
 ![False nearest neighbours](figures/data/fnn_vs_dimension.png)
 
-*Figure 80. Percentage of false nearest neighbours against embedding dimension for Lorenz $x(t)$: $100\%$ for $d=1$, $8.2\%$ for $d=2$ and $0$ for every $d$ from $3$ to $7$. Script: `experiments/26_time_series_analysis.py`.*
+Figure 80. Percentage of false nearest neighbours against embedding dimension for Lorenz $x(t)$: $100\%$ for $d=1$, $8.2\%$ for $d=2$ and $0$ for every $d$ from $3$ to $7$. Script: `experiments/26_time_series_analysis.py`.
 
 **Correlation dimension.** The correlation sum $C(\ell)=\dfrac{2}{M(M-1)}\#\left\{i<j:\left\|\mathbf y_i-\mathbf y_j\right\|<\ell\right\}$ scales as $C\propto\ell^{D_2}$ for small $\ell$ (Grassberger and Procaccia, *Phys. Rev. Lett.* **50**, 346 (1983)). We take every $20$th embedded point ($10^4$ points, to avoid pairs that are close only in time) and fit the slope of $\ln C$ against $\ln\ell$ over $0.015$ to $0.07$ of the data scale, the range where the local slope is flat (the range was chosen by inspecting Figure 81). We find $D_2=2.084$ for Lorenz, to be compared with the literature value $\approx2.05$, a difference of $0.034$ (the script asserts $0.15$). For the Hénon attractor of Section 7.1 we find $D_2=1.211$ (fit range $0.004$ to $0.03$), against the literature value of about $1.2$. These values depend on the chosen scaling range.
 
 ![Correlation dimension](figures/data/correlation_dimension.png)
 
-*Figure 81. Left: correlation sums of the Lorenz (reconstructed) and Hénon attractors. Right: local slope of $\ln C$ against $\ln\ell$ for Lorenz, with the fit range shaded and the literature value $2.05$ (dotted). Script: `experiments/26_time_series_analysis.py`.*
+Figure 81. Left: correlation sums of the Lorenz (reconstructed) and Hénon attractors. Right: local slope of $\ln C$ against $\ln\ell$ for Lorenz, with the fit range shaded and the literature value $2.05$ (dotted). Script: `experiments/26_time_series_analysis.py`.
 
 **Largest Lyapunov exponent from data.** Following Rosenstein, Collins and De Luca (*Physica D* **65**, 117 (1993)) we find for each of $3000$ reference points its nearest neighbour in the embedded space (at least $200$ samples away in time) and follow the pair: the mean of $\ln\left\|\mathbf y_{i+k}-\mathbf y_{j+k}\right\|$ against $k\,\Delta t$ rises linearly with slope $\lambda_1$ until the separation saturates.
 
 ![Divergence of neighbouring points](figures/data/rosenstein_divergence.png)
 
-*Figure 82. Mean log-separation of nearest-neighbour pairs against time for Lorenz $x(t)$, with the linear fit over $0.3\le t\le2.5$ (slope $0.933$). Script: `experiments/26_time_series_analysis.py`.*
+Figure 82. Mean log-separation of nearest-neighbour pairs against time for Lorenz $x(t)$, with the linear fit over $0.3\le t\le2.5$ (slope $0.933$). Script: `experiments/26_time_series_analysis.py`.
 
 The slope over $0.3\le t\le2.5$ is $0.933$, which is $2.6\%$ from our Benettin value $0.9095$ (Section 6.3). The result depends on the fit window: over $0.2$ to $2.0$ the slope is $1.036$ and over $0.5$ to $3.0$ it is $0.867$. We fixed the window $0.3$ to $2.5$ in advance after looking at the curve, so the agreement should be read as agreement within about $5$ to $14\%$, not as a precise measurement. The script asserts $20\%$.
 
@@ -1186,7 +1186,7 @@ For logistic-map series of $N=2000$ points after $3000$ discarded iterates we fi
 
 ![0-1 test](figures/data/zero_one_test.png)
 
-*Figure 83. The $K$ statistic of the 0-1 test against $r$ for logistic series of $2000$ points (dots) and the indicator of a positive Lyapunov exponent (grey). Script: `experiments/26_time_series_analysis.py`.*
+Figure 83. The $K$ statistic of the 0-1 test against $r$ for logistic series of $2000$ points (dots) and the indicator of a positive Lyapunov exponent (grey). Script: `experiments/26_time_series_analysis.py`.
 
 ### 12.2 The predictability horizon
 
@@ -1196,13 +1196,13 @@ We test this with ensembles of $1000$ Lorenz trajectories started uniformly in a
 
 ![Ensemble spread](figures/flows/ensemble_spread.png)
 
-*Figure 84. RMS spread of the four Lorenz ensembles against time (log scale); the dotted line is $f\Delta=7.38$. Script: `experiments/27_predictability_horizon.py`.*
+Figure 84. RMS spread of the four Lorenz ensembles against time (log scale); the dotted line is $f\Delta=7.38$. Script: `experiments/27_predictability_horizon.py`.
 
 The times at which the spread reaches $7.38$ are $T_{\rm pred}=12.1,\,19.0,\,26.6,\,32.8$ for $\delta_0=10^{-3},\dots,10^{-12}$. A straight-line fit of $T_{\rm pred}$ against $\ln(1/\delta_0)$ has slope $1.009$, against $1/\lambda_1=1.100$ for our Benettin value $0.9095$; the two differ by $8.2\%$ (the script asserts $20\%$). The point for $\delta_0=10^{-3}$ lies below the line, because that ensemble leaves the linear regime early.
 
 ![Predictability horizon](figures/flows/predictability_vs_log_error.png)
 
-*Figure 85. $T_{\rm pred}$ against $\ln(1/\delta_0)$ with the fitted line (dashed) and the line of slope $1/\lambda_1$ (dotted). Script: `experiments/27_predictability_horizon.py`.*
+Figure 85. $T_{\rm pred}$ against $\ln(1/\delta_0)$ with the fitted line (dashed) and the line of slope $1/\lambda_1$ (dotted). Script: `experiments/27_predictability_horizon.py`.
 
 The consequence is that reducing the initial error by a factor of $10^6$ extends the horizon by only $\ln\left(10^6\right)/\lambda_1=15.2$ time units according to Eq. (48), and by $13.9$ according to our fit; the factor $\ln\left(10^6\right)=13.8$ is the number of e-foldings of the separation that a factor $10^6$ in $\delta_0$ allows. Better measurements buy a fixed, small, extra time, not a qualitative improvement. The chapter showed that the exponent that appears in Chapter 6 can be recovered from a single recorded signal and that it also limits prediction.
 
@@ -1221,7 +1221,7 @@ A stream is flagged if any $p<10^{-3}$. We compare $10^6$ bits from the logistic
 
 ![Test results](figures/rng/test_results_table.png)
 
-*Figure 86. $p$-values of the tests for $10^6$ bits from each stream (green: $p\ge10^{-3}$, red: $p<10^{-3}$). The `os.urandom` row changes at every run; the others are deterministic. Script: `experiments/30_chaotic_bits.py`.*
+Figure 86. $p$-values of the tests for $10^6$ bits from each stream (green: $p\ge10^{-3}$, red: $p<10^{-3}$). The `os.urandom` row changes at every run; the others are deterministic. Script: `experiments/30_chaotic_bits.py`.
 
 | stream | monobit | runs | serial (smallest, lag) | $\chi^2$ (8-bit blocks) | result |
 |---|---|---|---|---|---|
@@ -1233,7 +1233,7 @@ A stream is flagged if any $p<10^{-3}$. We compare $10^6$ bits from the logistic
 
 ![Serial correlation of the streams](figures/rng/autocorrelation.png)
 
-*Figure 87. Serial correlation of each bit stream at lags $1$ to $50$; the grey band is $\pm3.3/\sqrt n$. Constant streams are not drawn. Script: `experiments/30_chaotic_bits.py`.*
+Figure 87. Serial correlation of each bit stream at lags $1$ to $50$; the grey band is $\pm3.3/\sqrt n$. Constant streams are not drawn. Script: `experiments/30_chaotic_bits.py`.
 
 **Failure modes.**
 
