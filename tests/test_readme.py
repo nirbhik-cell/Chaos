@@ -15,14 +15,14 @@ def test_image_paths_exist():
 
 
 def test_figure_captions_numbered_in_order():
-    nums = [int(n) for n in re.findall(r"^\*Figure (\d+)\.", TEXT, flags=re.MULTILINE)]
+    nums = [int(n) for n in re.findall(r"^\*?Figure (\d+)\.", TEXT, flags=re.MULTILINE)]
     assert nums == list(range(1, len(nums) + 1))
     images = re.findall(r"^!\[[^\]]*\]\((?!http)", TEXT, flags=re.MULTILINE)
     assert len(images) == len(nums)
 
 
 def test_every_caption_names_a_script_or_original():
-    for cap in re.findall(r"^\*Figure \d+\..*\*$", TEXT, flags=re.MULTILINE):
+    for cap in re.findall(r"^\*?Figure \d+\..*$", TEXT, flags=re.MULTILINE):
         assert "Script:" in cap or "original" in cap.lower(), cap[:60]
 
 
