@@ -8,7 +8,7 @@ from pathlib import Path
 
 from chaos import plotting
 
-EXPERIMENTS = Path(__file__).resolve().parents[2] / "experiments"
+EXPERIMENTS = Path(__file__).resolve().parents[1] / "experiments"
 
 
 def _load(path: Path):

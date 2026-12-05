@@ -14,10 +14,11 @@ fast = ["numba"]
 dev = ["pytest", "ruff", "sympy", "numba", "mpmath"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["chaos*"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["docs/build_site.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

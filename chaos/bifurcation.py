@@ -35,7 +35,7 @@ def logistic_diagram(
     r = np.asarray(r_values, dtype=float)
     # x0 = 0.5 is the peak of the map, its orbit always ends up on the attractor, no random x0 needed
     x = np.full_like(r, x0)
-    # one array op per step for all r, instead of the 10^4 x 10^5 python loop in the old trial.py
+    # one array op per step for all r, instead of a 10^4 x 10^5 python loop
     for _ in range(n_transient):
         x = logistic(x, r)
     out = np.empty((n_keep, r.size))

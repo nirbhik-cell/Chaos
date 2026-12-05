@@ -55,7 +55,7 @@ def run(quick: bool = False, seed: int = SEED) -> list:
     print(f"slope 2: {len(h2)}/{n_seeds} collapsed, iterations min {min(h2)} max {max(h2)}")
     print(f"slope 1.99: {n199}/{n_seeds} collapsed")
 
-    # Seeds built like the originals' os.urandom(8) / (2**64 - 1): a 64-bit integer rounded to
+    # Seeds built like my first scripts' os.urandom(8) / (2**64 - 1): a 64-bit integer rounded to
     # float64. Small seeds keep finer bits than k / 2^53, so collapse can come after n = 53.
     ints = np.random.default_rng(seed).integers(0, 2**64, size=n_seeds, dtype=np.uint64)
     useeds = [int(i) / (2**64 - 1) for i in ints]

@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 # Okabe-Ito colour-blind-safe cycle.
 COLORS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000"]
 
-FIGURES_DIR = Path(__file__).resolve().parents[2] / "figures"
+FIGURES_DIR = Path(__file__).resolve().parents[1] / "figures"
 
 
 def use_headless() -> None:
